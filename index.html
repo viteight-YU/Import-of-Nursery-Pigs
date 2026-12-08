@@ -1,0 +1,1209 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>八場日常死汰與療隔登錄（員工端）</title>
+<style>
+  :root {
+    --bg: #f8fafc;
+    --card: #ffffff;
+    --text: #0f172a;
+    --muted: #64748b;
+    --border: #e2e8f0;
+    --primary: #0f766e;
+    --yellow-bg: #fef08a;
+    --yellow-border: #eab308;
+    --red-bg: #fecaca;
+    --red-border: #ef4444;
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans TC", sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    padding-bottom: calc(74px + env(safe-area-inset-bottom));
+    width: 100%;
+    overflow-x: hidden;
+  }
+  .topbar {
+    background: #1e293b;
+    color: #fff;
+    padding: 8px 12px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .topbar-title {
+    font-size: 15px;
+    font-weight: 800;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .sync-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #94a3b8;
+    display: inline-block;
+  }
+  .sync-dot.online { background: #10b981; }
+  .sync-dot.offline { background: #f59e0b; }
+  .nav-tabs { display: flex; gap: 4px; }
+  .nav-btn {
+    border: none;
+    background: transparent;
+    color: #cbd5e1;
+    padding: 5px 10px;
+    border-radius: 6px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .nav-btn.active {
+    background: #fff;
+    color: #0f172a;
+  }
+
+  .control-bar {
+    background: #fff;
+    border-bottom: 1px solid var(--border);
+    padding: 8px 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .row-flex { display: flex; align-items: center; gap: 6px; width: 100%; }
+  select, input[type="date"], input[type="text"], input[type="number"] {
+    height: 36px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    padding: 0 8px;
+    font-size: 14px;
+    background: #fff;
+    color: var(--text);
+  }
+  .farm-select {
+    font-weight: 800;
+    background: #f0fdfa;
+    border-color: #0d9488;
+    color: #115e59;
+  }
+  .btn-new {
+    height: 36px;
+    padding: 0 10px;
+    border: 1px solid #cbd5e1;
+    background: #fff;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 700;
+    color: #0f172a;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .new-staff-bar {
+    display: flex;
+    gap: 6px;
+    background: #f1f5f9;
+    padding: 6px;
+    border-radius: 8px;
+  }
+  .new-staff-bar input { flex: 1; }
+  .btn-sm {
+    height: 36px;
+    padding: 0 12px;
+    border: none;
+    border-radius: 8px;
+    font-weight: 700;
+    font-size: 13px;
+    cursor: pointer;
+  }
+  .btn-dark { background: #0f172a; color: #fff; }
+  .btn-light { background: #e2e8f0; color: #334155; }
+
+  .sub-strip {
+    padding: 6px 12px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 12px;
+    color: var(--muted);
+    background: #f1f5f9;
+    border-bottom: 1px solid var(--border);
+  }
+  .btn-link {
+    border: none;
+    background: none;
+    color: #0f766e;
+    font-weight: 700;
+    font-size: 12px;
+    padding: 2px 4px;
+    cursor: pointer;
+  }
+
+  .barn-list {
+    padding: 8px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .barn-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 8px 10px;
+    transition: background 0.15s;
+  }
+  .barn-card.warn-yellow {
+    background: var(--yellow-bg) !important;
+    border-color: var(--yellow-border) !important;
+  }
+  .barn-card.warn-red {
+    background: var(--red-bg) !important;
+    border-color: var(--red-border) !important;
+  }
+
+  .card-main {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .barn-meta {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+  .barn-name {
+    font-size: 16px;
+    font-weight: 800;
+  }
+  .barn-sub {
+    font-size: 12px;
+    color: #475569;
+  }
+
+  .stepper {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+  }
+  .step-btn {
+    width: 36px;
+    height: 36px;
+    border-radius: 8px;
+    border: 1px solid #cbd5e1;
+    background: #f8fafc;
+    font-size: 19px;
+    font-weight: 700;
+    color: #0f172a;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .step-btn.plus {
+    background: #0f172a;
+    color: #fff;
+    border-color: #0f172a;
+  }
+  .death-input {
+    width: 48px;
+    height: 36px;
+    text-align: center;
+    font-size: 17px;
+    font-weight: 800;
+    border: 1.5px solid #94a3b8;
+    border-radius: 8px;
+    padding: 0;
+  }
+
+  .med-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px;
+    margin-top: 7px;
+    padding-top: 7px;
+    border-top: 1px dashed rgba(0,0,0,0.08);
+  }
+  .med-box {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: rgba(248, 250, 252, 0.9);
+    border: 1px solid #cbd5e1;
+    border-radius: 7px;
+    padding: 3px 8px;
+    font-size: 13px;
+    font-weight: 700;
+  }
+  .med-box input {
+    width: 52px;
+    height: 28px;
+    text-align: center;
+    font-size: 15px;
+    font-weight: 800;
+    border: 1px solid #94a3b8;
+    border-radius: 6px;
+    padding: 0;
+  }
+
+  .card-foot {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 5px;
+    margin-top: 7px;
+  }
+  .mini-btn {
+    height: 30px;
+    border-radius: 6px;
+    border: 1px solid #cbd5e1;
+    background: rgba(255,255,255,0.85);
+    font-size: 13px;
+    font-weight: 700;
+    color: #334155;
+    cursor: pointer;
+  }
+  .mini-btn.zero-done {
+    background: #dcfce7;
+    border-color: #86efac;
+    color: #166534;
+  }
+  .mini-btn.clear {
+    color: #be123c;
+    border-color: #fecdd3;
+    background: #fff1f2;
+  }
+
+  .bottom-bar {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: #fff;
+    border-top: 1px solid var(--border);
+    padding: 8px 10px calc(8px + env(safe-area-inset-bottom));
+    display: flex;
+    gap: 8px;
+    z-index: 40;
+  }
+  .submit-btn {
+    flex: 1;
+    height: 44px;
+    border: none;
+    border-radius: 9px;
+    background: #0f766e;
+    color: #fff;
+    font-size: 15px;
+    font-weight: 800;
+    cursor: pointer;
+  }
+  .retry-btn {
+    height: 44px;
+    padding: 0 12px;
+    border: none;
+    border-radius: 9px;
+    background: #d97706;
+    color: #fff;
+    font-size: 13px;
+    font-weight: 700;
+    display: none;
+  }
+
+  .dash-wrap { padding: 10px; }
+  .kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+  .kpi-box {
+    background: #fff;
+    border-radius: 10px;
+    padding: 10px 12px;
+    border: 1px solid var(--border);
+  }
+  .kpi-label { font-size: 12px; color: var(--muted); }
+  .kpi-val { font-size: 22px; font-weight: 800; margin-top: 2px; }
+  .rank-card {
+    background: #fff;
+    border-radius: 9px;
+    padding: 9px 12px;
+    margin-bottom: 6px;
+    border: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .prog-track {
+    width: 100%;
+    height: 6px;
+    background: #e2e8f0;
+    border-radius: 999px;
+    overflow: hidden;
+    margin-top: 5px;
+  }
+  .prog-fill { height: 100%; border-radius: 999px; }
+
+  .modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.55);
+    display: none;
+    align-items: flex-end;
+    justify-content: center;
+    z-index: 60;
+  }
+  .modal-backdrop.open { display: flex; }
+  .modal-sheet {
+    background: #fff;
+    width: 100%;
+    max-height: 90vh;
+    overflow-y: auto;
+    border-radius: 16px 16px 0 0;
+    padding: 16px;
+  }
+  .modal-title {
+    font-size: 16px;
+    font-weight: 800;
+    margin: 0 0 12px 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .form-group { margin-bottom: 10px; }
+  .form-group label { display: block; font-size: 13px; font-weight: 700; margin-bottom: 4px; color: #334155; }
+  .form-group input, .form-group select { width: 100%; }
+  .balance-box {
+    background: #f8fafc;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    padding: 8px 10px;
+    margin-bottom: 10px;
+    font-size: 13px;
+    font-weight: 700;
+    display: flex;
+    justify-content: space-between;
+  }
+  .hidden { display: none !important; }
+  .toast {
+    position: fixed;
+    top: 52px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: #0f172a;
+    color: #fff;
+    padding: 8px 16px;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 700;
+    z-index: 90;
+    display: none;
+    white-space: nowrap;
+  }
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="topbar-title">
+    <span id="syncDot" class="sync-dot"></span>
+    現場日常登錄
+  </div>
+  <div class="nav-tabs">
+    <button type="button" class="nav-btn active" data-tab="input">每日登錄</button>
+    <button type="button" class="nav-btn" data-tab="board">育成率看板</button>
+  </div>
+</div>
+
+<div id="tab-input">
+  <div class="control-bar">
+    <div class="row-flex">
+      <select id="farmSelect" class="farm-select" style="flex:1;"></select>
+      <input type="date" id="reportDate" style="width:128px;flex-shrink:0;">
+      <button type="button" id="btnOpenNewBatch" class="btn-new">＋新入舍</button>
+    </div>
+
+    <div class="row-flex">
+      <select id="staffSelect" style="flex:1;min-width:0;"></select>
+    </div>
+
+    <div id="newStaffBox" class="new-staff-bar">
+      <input type="text" id="newStaffInput" placeholder="第一次填報請輸入您的姓名">
+      <button type="button" id="btnAddStaff" class="btn-sm btn-dark">新增</button>
+      <button type="button" id="btnCancelStaff" class="btn-sm btn-light hidden">取消</button>
+    </div>
+  </div>
+
+  <div class="sub-strip">
+    <span id="checkProgressText">已確認 0 / 0 批</span>
+    <button type="button" id="btnConfirmAllZero" class="btn-link">其餘全部 0死</button>
+  </div>
+
+  <div id="barnList" class="barn-list"></div>
+
+  <div class="bottom-bar">
+    <button type="button" id="btnRetrySync" class="retry-btn">重傳 (<span id="queueCount">0</span>)</button>
+    <button type="button" id="btnSaveDaily" class="submit-btn">儲存今日異動</button>
+  </div>
+</div>
+
+<div id="tab-board" class="dash-wrap hidden">
+  <div class="row-flex" style="margin-bottom:10px;">
+    <select id="boardFarmSelect" class="farm-select" style="width:100%;"></select>
+  </div>
+  <div class="kpi-grid" id="empKpiGrid"></div>
+  <div id="empRankList"></div>
+</div>
+
+<div id="modalMove" class="modal-backdrop">
+  <div class="modal-sheet">
+    <div class="modal-title">
+      <span id="moveModalTitle">欄位頭數異動</span>
+      <button type="button" class="btn-sm btn-light" data-close-modal="modalMove">✕</button>
+    </div>
+    <div id="moveModalBody"></div>
+  </div>
+</div>
+
+<div id="modalClear" class="modal-backdrop">
+  <div class="modal-sheet">
+    <div class="modal-title">
+      <span id="clearModalTitle">欄位出清去向</span>
+      <button type="button" class="btn-sm btn-light" data-close-modal="modalClear">✕</button>
+    </div>
+    <div id="clearModalBody"></div>
+  </div>
+</div>
+
+<div id="modalNewBatch" class="modal-backdrop">
+  <div class="modal-sheet">
+    <div class="modal-title">
+      <span>新入舍批次登錄</span>
+      <button type="button" class="btn-sm btn-light" data-close-modal="modalNewBatch">✕</button>
+    </div>
+    <div class="form-group">
+      <label>場別</label>
+      <select id="nbFarm"></select>
+    </div>
+    <div class="form-group">
+      <label>欄位名稱（例如：A、B、1、上春）</label>
+      <input type="text" id="nbPen" placeholder="輸入欄位">
+    </div>
+    <div class="form-group">
+      <label>來源 / 下高床標記（選填，例如：下蚶、裕良、易畜）</label>
+      <input type="text" id="nbUnderPen" placeholder="選填">
+    </div>
+    <div class="form-group">
+      <label>批次編號（進場月日，例如：1208）</label>
+      <input type="text" id="nbBatchCode" placeholder="例如：1208">
+    </div>
+    <div class="form-group">
+      <label>入舍頭數</label>
+      <input type="number" id="nbHead" min="1" placeholder="輸入頭數">
+    </div>
+    <button type="button" id="btnConfirmNewBatch" class="submit-btn" style="width:100%;">確認建立</button>
+  </div>
+</div>
+
+<div id="toast" class="toast"></div>
+
+<script>
+const FARM_LIST = ["文政", "萬福", "聖賢", "家洪", "後庄保育", "後庄肉豬", "秉豐", "下蚶"];
+const DEFAULT_FARM_STATS = {"文政": {"m_wk": 0.2, "s_wk": 0.627, "y_wk": 1.14, "r_wk": 2.08, "m_day": 0.033, "s_day": 0.168, "y_day": 0.28, "r_day": 0.54}, "萬福": {"m_wk": 0.365, "s_wk": 0.228, "y_wk": 0.71, "r_wk": 1.05, "m_day": 0.055, "s_day": 0.085, "y_day": 0.18, "r_day": 0.31}, "聖賢": {"m_wk": 0.206, "s_wk": 0.229, "y_wk": 0.55, "r_wk": 0.89, "m_day": 0.032, "s_day": 0.068, "y_day": 0.13, "r_day": 0.23}, "家洪": {"m_wk": 0.564, "s_wk": 0.454, "y_wk": 1.24, "r_wk": 1.93, "m_day": 0.097, "s_day": 0.152, "y_day": 0.32, "r_day": 0.55}, "後庄保育": {"m_wk": 0.88, "s_wk": 1.608, "y_wk": 3.29, "r_wk": 5.7, "m_day": 0.151, "s_day": 0.35, "y_day": 0.68, "r_day": 1.2}, "後庄肉豬": {"m_wk": 0.748, "s_wk": 2.178, "y_wk": 4.01, "r_wk": 7.28, "m_day": 0.128, "s_day": 0.92, "y_day": 1.51, "r_day": 2.89}, "秉豐": {"m_wk": 1.101, "s_wk": 1.495, "y_wk": 3.34, "r_wk": 5.59, "m_day": 0.186, "s_day": 0.325, "y_day": 0.67, "r_day": 1.16}, "下蚶": {"m_wk": 0.65, "s_wk": 1.004, "y_wk": 2.16, "r_wk": 3.66, "m_day": 0.106, "s_day": 0.284, "y_day": 0.53, "r_day": 0.96}};
+const INITIAL_BATCHES = [{"id": "文政__0716_133", "farm": "文政", "stage": "nursery", "pen": "A", "underPen": "", "batchCode": "0716", "initHead": 133, "extraIn": 0, "outHead": 28, "sellHead": 0, "dead": 2, "treat": 0, "isolate": 0, "lastAlive": 103, "wkDeadBase": 0, "weekly": {"1": 2, "2": 0, "3": 0, "4": 0, "5": 0}, "status": "active"}, {"id": "文政_易畜_0723_142", "farm": "文政", "stage": "nursery", "pen": "A", "underPen": "易畜", "batchCode": "0723", "initHead": 142, "extraIn": 0, "outHead": 31, "sellHead": 0, "dead": 4, "treat": 0, "isolate": 0, "lastAlive": 107, "wkDeadBase": 0, "weekly": {"1": 4, "2": 0, "3": 0, "4": 0, "5": 0}, "status": "active"}, {"id": "文政_鄉福_0827_340", "farm": "文政", "stage": "nursery", "pen": "B", "underPen": "鄉福", "batchCode": "0827", "initHead": 340, "extraIn": 0, "outHead": 1, "sellHead": 0, "dead": 1, "treat": 0, "isolate": 0, "lastAlive": 338, "wkDeadBase": 0, "weekly": {"1": 1, "2": 0, "3": 0, "4": 0, "5": 0}, "status": "active"}, {"id": "文政__0827_220", "farm": "文政", "stage": "nursery", "pen": "C", "underPen": "", "batchCode": "0827", "initHead": 220, "extraIn": 0, "outHead": 1, "sellHead": 0, "dead": 0, "treat": 0, "isolate": 0, "lastAlive": 219, "wkDeadBase": 0, "weekly": {"1": 0, "2": 0, "3": 0, "4": 0, "5": 0}, "status": "active"}, {"id": "文政__0806_253", "farm": "文政", "stage": "nursery", "pen": "D", "underPen": "", "batchCode": "0806", "initHead": 253, "extraIn": 0, "outHead": 4, "sellHead": 0, "dead": 1, "treat": 0, "isolate": 0, "lastAlive": 248, "wkDeadBase": 0, "weekly": {"1": 1, "2": 0, "3": 0, "4": 0, "5": 0}, "status": "active"}, {"id": "萬福__0910_548", "farm": "萬福", "stage": "nursery", "pen": "上春", "underPen": "", "batchCode": "0910", "initHead": 548, "extraIn": 0, "outHead": 293, "sellHead": 235, "dead": 20, "treat": 0, "isolate": 0, "lastAlive": 0, "wkDeadBase": 1, "weekly": {"1": 3, "2": 1, "3": 2, "4": 2, "5": 1, "6": 1, "7": 5, "8": 2, "9": 2, "10": 1}, "status": "cleared"}, {"id": "聖賢__0820_654", "farm": "聖賢", "stage": "nursery", "pen": "上春", "underPen": "", "batchCode": "0820", "initHead": 654, "extraIn": 0, "outHead": 641, "sellHead": 0, "dead": 11, "treat": 0, "isolate": 0, "lastAlive": 0, "wkDeadBase": 1, "weekly": {"1": 0, "2": 4, "3": 0, "4": 2, "5": 0, "6": 1, "7": 3, "8": 1}, "status": "cleared"}, {"id": "聖賢__1112_690", "farm": "聖賢", "stage": "nursery", "pen": "上春", "underPen": "", "batchCode": "1112", "initHead": 690, "extraIn": 0, "outHead": 0, "sellHead": 0, "dead": 4, "treat": 0, "isolate": 0, "lastAlive": 686, "wkDeadBase": 1, "weekly": {"1": 1, "2": 2, "3": 1}, "status": "active"}, {"id": "家洪_上春_0730_668", "farm": "家洪", "stage": "nursery", "pen": "全場", "underPen": "上春", "batchCode": "0730", "initHead": 668, "extraIn": 0, "outHead": 0, "sellHead": 629, "dead": 29, "treat": 49, "isolate": 14, "lastAlive": 0, "wkDeadBase": 3, "weekly": {"1": 7, "2": 6, "3": 4, "4": 2, "5": 5, "6": 2, "7": 3}, "status": "cleared"}, {"id": "家洪_易畜_0730_185", "farm": "家洪", "stage": "nursery", "pen": "全場", "underPen": "易畜", "batchCode": "0730", "initHead": 185, "extraIn": 0, "outHead": 0, "sellHead": 174, "dead": 2, "treat": 23, "isolate": 3, "lastAlive": 0, "wkDeadBase": 0, "weekly": {"1": 1, "2": 1, "3": 0, "4": 0, "5": 0}, "status": "cleared"}, {"id": "家洪__1022_718", "farm": "家洪", "stage": "nursery", "pen": "全場", "underPen": "", "batchCode": "1022", "initHead": 718, "extraIn": 0, "outHead": 0, "sellHead": 0, "dead": 42, "treat": 1562, "isolate": 46, "lastAlive": 676, "wkDeadBase": 3, "weekly": {"1": 5, "2": 8, "3": 8, "4": 9, "5": 9, "6": 3}, "status": "active"}, {"id": "後庄保育__0709_796", "farm": "後庄保育", "stage": "nursery", "pen": "上春", "underPen": "", "batchCode": "0709", "initHead": 796, "extraIn": 0, "outHead": 0, "sellHead": 622, "dead": 67, "treat": 0, "isolate": 0, "lastAlive": 0, "wkDeadBase": 1, "weekly": {"1": 54, "2": 7, "3": 5, "4": 1}, "status": "cleared"}, {"id": "後庄保育__0702_60", "farm": "後庄保育", "stage": "nursery", "pen": "易畜", "underPen": "", "batchCode": "0702", "initHead": 60, "extraIn": 0, "outHead": 0, "sellHead": 48, "dead": 2, "treat": 0, "isolate": 0, "lastAlive": 0, "wkDeadBase": 0, "weekly": {"1": 1, "2": 1, "3": 0}, "status": "cleared"}, {"id": "後庄保育__1001_685", "farm": "後庄保育", "stage": "nursery", "pen": "上春", "underPen": "", "batchCode": "1001", "initHead": 685, "extraIn": 0, "outHead": 0, "sellHead": 0, "dead": 22, "treat": 0, "isolate": 0, "lastAlive": 663, "wkDeadBase": 1, "weekly": {"1": 2, "2": 4, "3": 4, "4": 6, "5": 3, "6": 1, "7": 1, "8": 0, "9": 1}, "status": "active"}, {"id": "後庄肉豬__0305_341", "farm": "後庄肉豬", "stage": "finisher", "pen": "聖賢", "underPen": "", "batchCode": "0305", "initHead": 341, "extraIn": 0, "outHead": 0, "sellHead": 225, "dead": 34, "treat": 0, "isolate": 0, "lastAlive": 0, "wkDeadBase": 0, "weekly": {"1": 33, "2": 1, "3": 0}, "status": "cleared"}, {"id": "後庄肉豬__0319_510", "farm": "後庄肉豬", "stage": "finisher", "pen": "下蚶", "underPen": "", "batchCode": "0319", "initHead": 510, "extraIn": 0, "outHead": 0, "sellHead": 533, "dead": 6, "treat": 0, "isolate": 0, "lastAlive": 54, "wkDeadBase": 0, "weekly": {"1": 1, "2": 1, "3": 2, "4": 2, "5": 0}, "status": "active"}, {"id": "後庄肉豬__0820_630", "farm": "後庄肉豬", "stage": "finisher", "pen": "聖賢", "underPen": "", "batchCode": "0820", "initHead": 630, "extraIn": 0, "outHead": 0, "sellHead": 0, "dead": 10, "treat": 0, "isolate": 0, "lastAlive": 620, "wkDeadBase": 1, "weekly": {"1": 0, "2": 4, "3": 5, "4": 0, "5": 0, "6": 1}, "status": "active"}, {"id": "後庄肉豬__0910_270", "farm": "後庄肉豬", "stage": "finisher", "pen": "萬福", "underPen": "", "batchCode": "0910", "initHead": 270, "extraIn": 0, "outHead": 0, "sellHead": 0, "dead": 4, "treat": 0, "isolate": 0, "lastAlive": 266, "wkDeadBase": 1, "weekly": {"1": 2, "2": 0, "3": 1, "4": 1}, "status": "active"}, {"id": "秉豐__0625_219", "farm": "秉豐", "stage": "nursery", "pen": "C", "underPen": "", "batchCode": "0625", "initHead": 219, "extraIn": 0, "outHead": 0, "sellHead": 59, "dead": 0, "treat": 0, "isolate": 0, "lastAlive": 0, "wkDeadBase": 0, "weekly": {"1": 0}, "status": "cleared"}, {"id": "秉豐__0917_354", "farm": "秉豐", "stage": "nursery", "pen": "C", "underPen": "", "batchCode": "0917", "initHead": 354, "extraIn": 0, "outHead": 0, "sellHead": 160, "dead": 38, "treat": 0, "isolate": 0, "lastAlive": 156, "wkDeadBase": 2, "weekly": {"1": 0, "2": 10, "3": 12, "4": 3, "5": 2, "6": 1, "7": 0, "8": 1, "9": 3, "10": 4, "11": 2}, "status": "active"}, {"id": "秉豐__0806_323", "farm": "秉豐", "stage": "nursery", "pen": "B", "underPen": "", "batchCode": "0806", "initHead": 323, "extraIn": 0, "outHead": 0, "sellHead": 287, "dead": 18, "treat": 0, "isolate": 0, "lastAlive": 0, "wkDeadBase": 2, "weekly": {"1": 6, "2": 1, "3": 3, "4": 1, "5": 1, "6": 4, "7": 2}, "status": "cleared"}, {"id": "秉豐__0827_435", "farm": "秉豐", "stage": "nursery", "pen": "A", "underPen": "", "batchCode": "0827", "initHead": 435, "extraIn": 0, "outHead": 0, "sellHead": 410, "dead": 25, "treat": 0, "isolate": 0, "lastAlive": 0, "wkDeadBase": 0, "weekly": {"1": 0, "2": 1, "3": 7, "4": 0, "5": 1, "6": 4, "7": 5, "8": 4, "9": 2, "10": 1, "11": 0}, "status": "cleared"}, {"id": "秉豐__1029_353", "farm": "秉豐", "stage": "nursery", "pen": "B", "underPen": "", "batchCode": "1029", "initHead": 353, "extraIn": 0, "outHead": 0, "sellHead": 0, "dead": 65, "treat": 0, "isolate": 0, "lastAlive": 288, "wkDeadBase": 5, "weekly": {"1": 6, "2": 15, "3": 25, "4": 14, "5": 5}, "status": "active"}, {"id": "秉豐__1119_214", "farm": "秉豐", "stage": "nursery", "pen": "A", "underPen": "", "batchCode": "1119", "initHead": 214, "extraIn": 0, "outHead": 0, "sellHead": 0, "dead": 10, "treat": 0, "isolate": 0, "lastAlive": 204, "wkDeadBase": 6, "weekly": {"1": 4, "2": 6}, "status": "active"}, {"id": "下蚶_下蚶_0813_377", "farm": "下蚶", "stage": "nursery", "pen": "5", "underPen": "下蚶", "batchCode": "0813", "initHead": 377, "extraIn": 0, "outHead": 0, "sellHead": 352, "dead": 20, "treat": 0, "isolate": 0, "lastAlive": 0, "wkDeadBase": 4, "weekly": {"1": 2, "2": 0, "3": 1, "4": 11, "5": 2, "6": 0, "7": 0, "8": 0, "9": 4}, "status": "cleared"}, {"id": "下蚶_裕良_0813_300", "farm": "下蚶", "stage": "nursery", "pen": "6", "underPen": "裕良", "batchCode": "0813", "initHead": 300, "extraIn": 287, "outHead": 287, "sellHead": 256, "dead": 38, "treat": 0, "isolate": 0, "lastAlive": 0, "wkDeadBase": 1, "weekly": {"1": 4, "2": 3, "3": 5, "4": 20, "5": 3, "6": 0, "7": 2, "8": 1}, "status": "cleared"}, {"id": "下蚶_下蚶_0903_318", "farm": "下蚶", "stage": "nursery", "pen": "8", "underPen": "下蚶", "batchCode": "0903", "initHead": 318, "extraIn": 0, "outHead": 0, "sellHead": 293, "dead": 24, "treat": 0, "isolate": 0, "lastAlive": 0, "wkDeadBase": 0, "weekly": {"1": 0, "2": 2, "3": 5, "4": 2, "5": 1, "6": 0, "7": 0, "8": 1, "9": 5, "10": 3, "11": 5, "12": 0}, "status": "cleared"}, {"id": "下蚶_裕良_0903_346", "farm": "下蚶", "stage": "nursery", "pen": "7", "underPen": "裕良", "batchCode": "0903", "initHead": 346, "extraIn": 0, "outHead": 0, "sellHead": 288, "dead": 58, "treat": 0, "isolate": 0, "lastAlive": 0, "wkDeadBase": 0, "weekly": {"1": 0, "2": 4, "3": 4, "4": 3, "5": 5, "6": 2, "7": 2, "8": 27, "9": 11, "10": 0}, "status": "cleared"}, {"id": "下蚶_下蚶_0702_363", "farm": "下蚶", "stage": "nursery", "pen": "5", "underPen": "下蚶", "batchCode": "0702", "initHead": 363, "extraIn": 0, "outHead": 0, "sellHead": 350, "dead": 2, "treat": 0, "isolate": 0, "lastAlive": 0, "wkDeadBase": 0, "weekly": {"1": 2, "2": 0, "3": 0}, "status": "cleared"}, {"id": "下蚶_裕良_0702_319", "farm": "下蚶", "stage": "nursery", "pen": "6", "underPen": "裕良", "batchCode": "0702", "initHead": 319, "extraIn": 0, "outHead": 0, "sellHead": 279, "dead": 0, "treat": 0, "isolate": 0, "lastAlive": 0, "wkDeadBase": 0, "weekly": {"1": 0}, "status": "cleared"}, {"id": "下蚶_裕良_0723_359", "farm": "下蚶", "stage": "nursery", "pen": "7", "underPen": "裕良", "batchCode": "0723", "initHead": 359, "extraIn": 22, "outHead": 0, "sellHead": 368, "dead": 10, "treat": 0, "isolate": 0, "lastAlive": 0, "wkDeadBase": 1, "weekly": {"1": 0, "2": 1, "3": 2, "4": 1, "5": 5, "6": 1}, "status": "cleared"}, {"id": "下蚶_下蚶_0723_385", "farm": "下蚶", "stage": "nursery", "pen": "8", "underPen": "下蚶", "batchCode": "0723", "initHead": 385, "extraIn": 0, "outHead": 22, "sellHead": 350, "dead": 6, "treat": 0, "isolate": 0, "lastAlive": 0, "wkDeadBase": 0, "weekly": {"1": 1, "2": 1, "3": 4, "4": 0}, "status": "cleared"}, {"id": "下蚶_下蚶_0924_350", "farm": "下蚶", "stage": "nursery", "pen": "1", "underPen": "下蚶", "batchCode": "0924", "initHead": 350, "extraIn": 0, "outHead": 0, "sellHead": 338, "dead": 4, "treat": 0, "isolate": 0, "lastAlive": 0, "wkDeadBase": 0, "weekly": {"1": 0, "2": 0, "3": 0, "4": 0, "5": 0, "6": 1, "7": 0, "8": 3, "9": 0}, "status": "cleared"}, {"id": "下蚶_裕良_0924_251", "farm": "下蚶", "stage": "nursery", "pen": "6", "underPen": "裕良", "batchCode": "0924", "initHead": 251, "extraIn": 0, "outHead": 0, "sellHead": 231, "dead": 20, "treat": 0, "isolate": 0, "lastAlive": 0, "wkDeadBase": 0, "weekly": {"1": 3, "2": 4, "3": 3, "4": 1, "5": 3, "6": 3, "7": 3, "8": 0, "9": 0}, "status": "cleared"}, {"id": "下蚶_下蚶_1015_332", "farm": "下蚶", "stage": "nursery", "pen": "3", "underPen": "下蚶", "batchCode": "1015", "initHead": 332, "extraIn": 0, "outHead": 0, "sellHead": 0, "dead": 10, "treat": 0, "isolate": 0, "lastAlive": 322, "wkDeadBase": 5, "weekly": {"1": 0, "2": 1, "3": 0, "4": 3, "5": 0, "6": 1, "7": 5}, "status": "active"}, {"id": "下蚶_裕良_1015_326", "farm": "下蚶", "stage": "nursery", "pen": "4", "underPen": "裕良", "batchCode": "1015", "initHead": 326, "extraIn": 0, "outHead": 0, "sellHead": 0, "dead": 16, "treat": 0, "isolate": 0, "lastAlive": 310, "wkDeadBase": 7, "weekly": {"1": 1, "2": 1, "3": 0, "4": 4, "5": 1, "6": 2, "7": 7}, "status": "active"}, {"id": "下蚶_下蚶_1105_293", "farm": "下蚶", "stage": "nursery", "pen": "1", "underPen": "下蚶", "batchCode": "1105", "initHead": 293, "extraIn": 0, "outHead": 0, "sellHead": 0, "dead": 5, "treat": 0, "isolate": 0, "lastAlive": 288, "wkDeadBase": 1, "weekly": {"1": 0, "2": 2, "3": 2, "4": 1}, "status": "active"}, {"id": "下蚶_裕良_1105_255", "farm": "下蚶", "stage": "nursery", "pen": "2", "underPen": "裕良", "batchCode": "1105", "initHead": 255, "extraIn": 0, "outHead": 0, "sellHead": 0, "dead": 15, "treat": 0, "isolate": 0, "lastAlive": 240, "wkDeadBase": 1, "weekly": {"1": 6, "2": 2, "3": 6, "4": 1}, "status": "active"}, {"id": "下蚶_下蚶_1126_340", "farm": "下蚶", "stage": "nursery", "pen": "全場", "underPen": "下蚶", "batchCode": "1126", "initHead": 340, "extraIn": 0, "outHead": 0, "sellHead": 0, "dead": 1, "treat": 0, "isolate": 0, "lastAlive": 339, "wkDeadBase": 1, "weekly": {"1": 1}, "status": "active"}, {"id": "下蚶_裕良_1126_270", "farm": "下蚶", "stage": "nursery", "pen": "全場", "underPen": "裕良", "batchCode": "1126", "initHead": 270, "extraIn": 0, "outHead": 0, "sellHead": 0, "dead": 0, "treat": 0, "isolate": 0, "lastAlive": 270, "wkDeadBase": 0, "weekly": {"1": 0}, "status": "active"}, {"id": "下蚶_易畜_1126_32", "farm": "下蚶", "stage": "nursery", "pen": "全場", "underPen": "易畜", "batchCode": "1126", "initHead": 32, "extraIn": 0, "outHead": 0, "sellHead": 0, "dead": 0, "treat": 0, "isolate": 0, "lastAlive": 32, "wkDeadBase": 0, "weekly": {"1": 0}, "status": "active"}];
+
+const STORAGE_KEYS = {
+  BATCHES: 'platform8_batches_v1',
+  STAFF: 'platform8_staff_v1',
+  DEFAULT_FARM: 'platform8_default_farm_v1',
+  LAST_STAFF: 'platform8_last_staff_v1',
+  LOGS: 'platform8_logs_v1',
+  QUEUE: 'platform8_sync_queue_v1',
+  GAS_URL: 'platform8_gas_url_v1',
+  STATS: 'platform8_farm_stats_v1'
+};
+
+let currentFarm = '';
+let dailyDead = {};
+let dailyTreat = {};
+let dailyIso = {};
+let zeroConfirmed = {};
+
+function loadJSON(key, fallback) {
+  try {
+    const raw = localStorage.getItem(key);
+    return raw ? JSON.parse(raw) : fallback;
+  } catch (e) {
+    return fallback;
+  }
+}
+function saveJSON(key, val) { localStorage.setItem(key, JSON.stringify(val)); }
+function getBatches() { return loadJSON(STORAGE_KEYS.BATCHES, INITIAL_BATCHES); }
+function setBatches(list) { saveJSON(STORAGE_KEYS.BATCHES, list); }
+function getFarmStats(farm) {
+  const all = loadJSON(STORAGE_KEYS.STATS, DEFAULT_FARM_STATS);
+  return all[farm] || { m_wk: 0.5, s_wk: 0.5, y_wk: 1.25, r_wk: 2.0, m_day: 0.08, s_day: 0.15, y_day: 0.30, r_day: 0.53 };
+}
+
+function calcCurrentAlive(b) {
+  return Math.max(0, (Number(b.initHead)||0) + (Number(b.extraIn)||0) - (Number(b.dead)||0) - (Number(b.euth)||0) - (Number(b.lost)||0) - (Number(b.outHead)||0) - (Number(b.sellHead)||0));
+}
+function calcSurvivalRate(b) {
+  const denom = (Number(b.initHead)||0) + (Number(b.extraIn)||0);
+  if (denom <= 0) return 100;
+  const loss = (Number(b.dead)||0) + (Number(b.euth)||0);
+  return Math.max(0, ((denom - loss) / denom) * 100);
+}
+function formatBatchTitle(b) {
+  const src = b.underPen ? `(${b.underPen})` : '';
+  return `${b.pen}欄 ${src} · ${b.batchCode}批`;
+}
+function showToast(msg) {
+  const el = document.getElementById('toast');
+  el.textContent = msg;
+  el.style.display = 'block';
+  clearTimeout(window._t);
+  window._t = setTimeout(() => { el.style.display = 'none'; }, 2400);
+}
+
+function initFarmDropdowns() {
+  const savedFarm = localStorage.getItem(STORAGE_KEYS.DEFAULT_FARM);
+  currentFarm = (savedFarm && FARM_LIST.includes(savedFarm)) ? savedFarm : FARM_LIST[0];
+
+  ['farmSelect', 'boardFarmSelect', 'nbFarm'].forEach(id => {
+    const el = document.getElementById(id);
+    if (!el) return;
+    el.innerHTML = FARM_LIST.map(f => `<option value="${f}" ${f === currentFarm ? 'selected' : ''}>${f}</option>`).join('');
+  });
+}
+
+function renderStaffSelect() {
+  const staffList = loadJSON(STORAGE_KEYS.STAFF, []);
+  const sel = document.getElementById('staffSelect');
+  const newBox = document.getElementById('newStaffBox');
+  const cancelBtn = document.getElementById('btnCancelStaff');
+
+  sel.innerHTML = '';
+  if (staffList.length === 0) {
+    const opt = document.createElement('option');
+    opt.value = '';
+    opt.textContent = '請先在下方新增填報人姓名';
+    sel.appendChild(opt);
+    newBox.classList.remove('hidden');
+    cancelBtn.classList.add('hidden');
+  } else {
+    staffList.forEach(name => {
+      const opt = document.createElement('option');
+      opt.value = name;
+      opt.textContent = '填報人：' + name;
+      sel.appendChild(opt);
+    });
+    const addOpt = document.createElement('option');
+    addOpt.value = '__ADD_NEW__';
+    addOpt.textContent = '＋ 新增人員...';
+    sel.appendChild(addOpt);
+
+    const lastStaff = localStorage.getItem(STORAGE_KEYS.LAST_STAFF);
+    if (lastStaff && staffList.includes(lastStaff)) sel.value = lastStaff;
+    newBox.classList.add('hidden');
+  }
+}
+
+function addNewStaff() {
+  const input = document.getElementById('newStaffInput');
+  const name = input.value.trim();
+  if (!name) { showToast('請輸入姓名'); return; }
+  const list = loadJSON(STORAGE_KEYS.STAFF, []);
+  if (!list.includes(name)) {
+    list.push(name);
+    saveJSON(STORAGE_KEYS.STAFF, list);
+  }
+  localStorage.setItem(STORAGE_KEYS.LAST_STAFF, name);
+  if (!localStorage.getItem(STORAGE_KEYS.DEFAULT_FARM)) {
+    localStorage.setItem(STORAGE_KEYS.DEFAULT_FARM, currentFarm);
+  }
+  input.value = '';
+  renderStaffSelect();
+  document.getElementById('staffSelect').value = name;
+  showToast(`已記憶人員「${name}」與預設場別「${currentFarm}」`);
+}
+
+function renderBatchCards() {
+  const listEl = document.getElementById('barnList');
+  const batches = getBatches().filter(b => b.farm === currentFarm && b.status === 'active');
+  const st = getFarmStats(currentFarm);
+
+  let confirmedCount = 0;
+  let html = '';
+
+  batches.forEach(b => {
+    const todayD = Number(dailyDead[b.id] || 0);
+    const todayT = Number(dailyTreat[b.id] || 0);
+    const todayI = Number(dailyIso[b.id] || 0);
+    if (zeroConfirmed[b.id] || todayD > 0) confirmedCount++;
+
+    const denom = (Number(b.initHead) || 0) + (Number(b.extraIn) || 0);
+    const wkTotalDead = (Number(b.wkDeadBase) || 0) + todayD;
+    const wkRatePct = denom > 0 ? (wkTotalDead / denom) * 100 : 0;
+    const dayRatePct = denom > 0 ? (todayD / denom) * 100 : 0;
+
+    let cardClass = 'barn-card';
+    if ((wkRatePct > st.r_wk && wkTotalDead > 0) || (dayRatePct > st.r_day && todayD > 0)) {
+      cardClass += ' warn-red';
+    } else if ((wkRatePct > st.y_wk && wkTotalDead > 0) || (dayRatePct > st.y_day && todayD > 0)) {
+      cardClass += ' warn-yellow';
+    }
+
+    const curAlive = Math.max(0, calcCurrentAlive(b) - todayD);
+    const cumTreat = (Number(b.treat) || 0) + todayT;
+    const cumIso = (Number(b.isolate) || 0) + todayI;
+
+    html += `
+      <div class="${cardClass}">
+        <div class="card-main">
+          <div class="barn-meta">
+            <div class="barn-name">${formatBatchTitle(b)}</div>
+            <div class="barn-sub">存欄 ${curAlive} 頭 ｜ 本週死 ${wkTotalDead} ｜ 累計療${cumTreat}/隔${cumIso}</div>
+          </div>
+          <div class="stepper">
+            <button type="button" class="step-btn" data-action="minus" data-id="${b.id}">−</button>
+            <input type="number" min="0" class="death-input" data-action="input-dead" data-id="${b.id}" value="${todayD}">
+            <button type="button" class="step-btn plus" data-action="plus" data-id="${b.id}">＋</button>
+          </div>
+        </div>
+
+        <div class="med-row">
+          <div class="med-box">
+            <span>今日療</span>
+            <input type="number" min="0" data-action="input-treat" data-id="${b.id}" value="${todayT}">
+          </div>
+          <div class="med-box">
+            <span>今日隔</span>
+            <input type="number" min="0" data-action="input-iso" data-id="${b.id}" value="${todayI}">
+          </div>
+        </div>
+
+        <div class="card-foot">
+          <button type="button" class="mini-btn ${zeroConfirmed[b.id] ? 'zero-done' : ''}" data-action="zero-ok" data-id="${b.id}">0死</button>
+          <button type="button" class="mini-btn" data-action="move-pen" data-id="${b.id}">移棟</button>
+          <button type="button" class="mini-btn" data-action="sell-pig" data-id="${b.id}">出售</button>
+          <button type="button" class="mini-btn clear" data-action="open-clear" data-id="${b.id}">出清</button>
+        </div>
+      </div>
+    `;
+  });
+
+  if (batches.length === 0) {
+    html = `<div style="text-align:center;padding:30px;color:#64748b;font-size:14px;">「${currentFarm}」目前無在養批次，請點右上角「＋新入舍」</div>`;
+  }
+
+  listEl.innerHTML = html;
+  document.getElementById('checkProgressText').textContent = `已確認 ${confirmedCount} / ${batches.length} 批`;
+}
+
+function renderEmployeeBoard() {
+  const bFarm = document.getElementById('boardFarmSelect').value || currentFarm;
+  const batches = getBatches().filter(b => b.farm === bFarm && b.status === 'active');
+  const st = getFarmStats(bFarm);
+
+  let totalInit = 0, totalAlive = 0, totalLoss = 0, greenCount = 0;
+  const enriched = batches.map(b => {
+    const denom = (Number(b.initHead) || 0) + (Number(b.extraIn) || 0);
+    const wkDead = (Number(b.wkDeadBase) || 0) + Number(dailyDead[b.id] || 0);
+    const wkPct = denom > 0 ? (wkDead / denom) * 100 : 0;
+    if (!(wkPct > st.y_wk && wkDead > 0)) greenCount++;
+
+    const surv = calcSurvivalRate(b);
+    const alive = calcCurrentAlive(b);
+    totalInit += denom;
+    totalAlive += alive;
+    totalLoss += ((Number(b.dead) || 0) + (Number(b.euth) || 0));
+    return { ...b, surv, alive };
+  });
+
+  const avgSurv = totalInit > 0 ? (((totalInit - totalLoss) / totalInit) * 100).toFixed(1) : '100.0';
+  document.getElementById('empKpiGrid').innerHTML = `
+    <div class="kpi-box">
+      <div class="kpi-label">${bFarm} 目前存欄</div>
+      <div class="kpi-val">${totalAlive.toLocaleString()} <span style="font-size:12px;">頭</span></div>
+    </div>
+    <div class="kpi-box">
+      <div class="kpi-label">${bFarm} 平均育成率</div>
+      <div class="kpi-val" style="color:#0f766e;">${avgSurv}%</div>
+    </div>
+    <div class="kpi-box">
+      <div class="kpi-label">正常達標批數</div>
+      <div class="kpi-val">${greenCount} / ${batches.length}</div>
+    </div>
+    <div class="kpi-box">
+      <div class="kpi-label">在養批數</div>
+      <div class="kpi-val">${batches.length} <span style="font-size:12px;">批</span></div>
+    </div>
+  `;
+
+  enriched.sort((a, b) => b.surv - a.surv);
+  let rankHtml = '';
+  enriched.forEach((b, idx) => {
+    const barColor = b.surv >= 95 ? '#16a34a' : (b.surv >= 90 ? '#eab308' : '#dc2626');
+    rankHtml += `
+      <div class="rank-card">
+        <div style="flex:1;padding-right:12px;">
+          <div style="font-weight:800;font-size:15px;">#${idx + 1} ${formatBatchTitle(b)}</div>
+          <div style="font-size:12px;color:#64748b;margin-top:2px;">存欄 ${b.alive} 頭 ｜ 累計死汰 ${(b.dead||0)+(b.euth||0)} 頭</div>
+          <div class="prog-track"><div class="prog-fill" style="width:${Math.min(100, b.surv)}%;background:${barColor};"></div></div>
+        </div>
+        <div style="text-align:right;font-size:18px;font-weight:800;color:${barColor};">${b.surv.toFixed(1)}%</div>
+      </div>
+    `;
+  });
+  document.getElementById('empRankList').innerHTML = rankHtml || '<div style="text-align:center;color:#64748b;padding:20px;">此場目前無在養批次</div>';
+}
+
+function openMoveModal(type, batchId) {
+  const batches = getBatches();
+  const src = batches.find(x => x.id === batchId);
+  if (!src) return;
+  const curAlive = calcCurrentAlive(src);
+  const titleEl = document.getElementById('moveModalTitle');
+  const bodyEl = document.getElementById('moveModalBody');
+
+  if (type === 'move-pen') {
+    const otherActive = batches.filter(x => x.status === 'active' && x.id !== src.id);
+    const opts = otherActive.map(x => `<option value="${x.id}">[${x.farm}] ${formatBatchTitle(x)} (存欄 ${calcCurrentAlive(x)})</option>`).join('')
+               + `<option value="__OUT_FARM__">轉出至其他場區 / 肉豬場...</option>`;
+    titleEl.textContent = `${formatBatchTitle(src)} 移棟/移出`;
+    bodyEl.innerHTML = `
+      <div class="balance-box"><span>目前存欄：</span><span>${curAlive} 頭</span></div>
+      <div class="form-group"><label>移出頭數</label><input type="number" id="mvCount" min="1" max="${curAlive}" placeholder="輸入頭數"></div>
+      <div class="form-group"><label>目標欄位 / 場區</label><select id="mvTarget" onchange="document.getElementById('outFarmNoteWrap').classList.toggle('hidden', this.value!=='__OUT_FARM__')">${opts}</select></div>
+      <div class="form-group hidden" id="outFarmNoteWrap"><label>轉出目標場名（例如：後庄肉豬、瑞吉）</label><input type="text" id="mvOutFarmName" placeholder="輸入目標場區"></div>
+      <button type="button" class="submit-btn" style="width:100%;" data-action="confirm-move" data-mtype="move" data-id="${src.id}">確認移出</button>
+    `;
+  } else if (type === 'sell-pig') {
+    titleEl.textContent = `${formatBatchTitle(src)} 出售登錄`;
+    bodyEl.innerHTML = `
+      <div class="balance-box"><span>目前存欄：</span><span>${curAlive} 頭</span></div>
+      <div class="form-group"><label>出售頭數</label><input type="number" id="mvCount" min="1" max="${curAlive}" placeholder="輸入頭數"></div>
+      <div class="form-group"><label>承銷去向備註（選填，例如：桃園、青春、雲林）</label><input type="text" id="mvSellNote" placeholder="選填"></div>
+      <button type="button" class="submit-btn" style="width:100%;" data-action="confirm-move" data-mtype="sell" data-id="${src.id}">確認出售</button>
+    `;
+  }
+  document.getElementById('modalMove').classList.add('open');
+}
+
+function openClearModal(batchId) {
+  const batches = getBatches();
+  const src = batches.find(x => x.id === batchId);
+  if (!src) return;
+  const rem = calcCurrentAlive(src);
+
+  const otherActive = batches.filter(x => x.status === 'active' && x.id !== src.id);
+  const gradeOpts = otherActive.map(x => `<option value="${x.id}">[${x.farm}] ${formatBatchTitle(x)}</option>`).join('');
+
+  document.getElementById('clearModalTitle').textContent = `${formatBatchTitle(src)} 出清結算`;
+  document.getElementById('clearModalBody').innerHTML = `
+    <div class="balance-box">
+      <span>剩餘頭數：${rem} 頭</span>
+      <span id="clrUnassigned" style="color:#dc2626;">未分配：${rem} 頭</span>
+    </div>
+    <div class="form-group">
+      <label>正常移出 / 出售頭數</label>
+      <input type="number" id="clrMainOut" min="0" value="0" oninput="updateClearBalance(${rem})">
+    </div>
+    <div class="form-group">
+      <label>移出 / 出售去向說明（例如：轉後庄肉豬、售雲林）</label>
+      <input type="text" id="clrMainNote" placeholder="選填">
+    </div>
+    <div class="row-flex">
+      <div class="form-group" style="flex:1;"><label>留級頭數</label><input type="number" id="clrGrade" min="0" value="0" oninput="updateClearBalance(${rem})"></div>
+      <div class="form-group" style="flex:1;"><label>留級目標欄</label><select id="clrGradeTarget">${gradeOpts}</select></div>
+    </div>
+    <div class="row-flex">
+      <div class="form-group" style="flex:1;"><label>安樂死</label><input type="number" id="clrEuth" min="0" value="0" oninput="updateClearBalance(${rem})"></div>
+      <div class="form-group" style="flex:1;"><label>遺失</label><input type="number" id="clrLost" min="0" value="0" oninput="updateClearBalance(${rem})"></div>
+    </div>
+    <button type="button" id="btnConfirmClear" class="submit-btn" style="width:100%;background:#94a3b8;" disabled data-action="confirm-clear" data-id="${src.id}}">
+      請先分配完剩餘頭數
+    </button>
+  `;
+  updateClearBalance(rem);
+  document.getElementById('modalClear').classList.add('open');
+}
+
+window.updateClearBalance = function(rem) {
+  const m = Number(document.getElementById('clrMainOut')?.value || 0);
+  const g = Number(document.getElementById('clrGrade')?.value || 0);
+  const e = Number(document.getElementById('clrEuth')?.value || 0);
+  const l = Number(document.getElementById('clrLost')?.value || 0);
+  const diff = rem - (m + g + e + l);
+  const el = document.getElementById('clrUnassigned');
+  const btn = document.getElementById('btnConfirmClear');
+  if (!el || !btn) return;
+  el.textContent = `未分配：${diff} 頭`;
+  if (diff === 0 && m >= 0 && g >= 0 && e >= 0 && l >= 0) {
+    el.style.color = '#16a34a';
+    btn.disabled = false;
+    btn.style.background = '#be123c';
+    btn.textContent = '確認出清歸零';
+  } else {
+    el.style.color = '#dc2626';
+    btn.disabled = true;
+    btn.style.background = '#94a3b8';
+    btn.textContent = diff > 0 ? `尚有 ${diff} 頭未分配` : `超出 ${Math.abs(diff)} 頭`;
+  }
+};
+
+function enqueueEvent(evt) {
+  const q = loadJSON(STORAGE_KEYS.QUEUE, []);
+  q.push(evt);
+  saveJSON(STORAGE_KEYS.QUEUE, q);
+  const logs = loadJSON(STORAGE_KEYS.LOGS, []);
+  logs.unshift(evt);
+  saveJSON(STORAGE_KEYS.LOGS, logs.slice(0, 1000));
+  flushSyncQueue();
+}
+
+async function flushSyncQueue() {
+  const q = loadJSON(STORAGE_KEYS.QUEUE, []);
+  const gasUrl = localStorage.getItem(STORAGE_KEYS.GAS_URL) || '';
+  const dot = document.getElementById('syncDot');
+  const retryBtn = document.getElementById('btnRetrySync');
+  const qCountEl = document.getElementById('queueCount');
+
+  if (qCountEl) qCountEl.textContent = q.length;
+  if (q.length > 0 && retryBtn) retryBtn.style.display = 'block';
+  else if (retryBtn) retryBtn.style.display = 'none';
+
+  if (!gasUrl) { dot.className = 'sync-dot'; return; }
+  if (q.length === 0) { dot.className = 'sync-dot online'; return; }
+  if (!navigator.onLine) { dot.className = 'sync-dot offline'; return; }
+
+  try {
+    await fetch(gasUrl, {
+      method: 'POST',
+      mode: 'no-cors',
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify({ action: 'syncBatch', events: q, batchesSnapshot: getBatches() })
+    });
+    saveJSON(STORAGE_KEYS.QUEUE, []);
+    if (retryBtn) retryBtn.style.display = 'none';
+    dot.className = 'sync-dot online';
+  } catch (err) {
+    dot.className = 'sync-dot offline';
+  }
+}
+
+document.addEventListener('click', (e) => {
+  const target = e.target.closest('button');
+  if (!target) return;
+
+  if (target.dataset.tab) {
+    document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+    target.classList.add('active');
+    const isInput = target.dataset.tab === 'input';
+    document.getElementById('tab-input').classList.toggle('hidden', !isInput);
+    document.getElementById('tab-board').classList.toggle('hidden', isInput);
+    if (!isInput) {
+      document.getElementById('boardFarmSelect').value = currentFarm;
+      renderEmployeeBoard();
+    }
+    return;
+  }
+
+  if (target.dataset.closeModal) {
+    document.getElementById(target.dataset.closeModal).classList.remove('open');
+    return;
+  }
+
+  if (target.id === 'btnAddStaff') { addNewStaff(); return; }
+  if (target.id === 'btnCancelStaff') {
+    document.getElementById('newStaffBox').classList.add('hidden');
+    renderStaffSelect();
+    return;
+  }
+
+  if (target.id === 'btnOpenNewBatch') {
+    document.getElementById('nbFarm').value = currentFarm;
+    document.getElementById('modalNewBatch').classList.add('open');
+    return;
+  }
+
+  if (target.id === 'btnConfirmNewBatch') {
+    const staff = document.getElementById('staffSelect').value;
+    if (!staff || staff === '__ADD_NEW__') { showToast('請先新增填報人'); return; }
+    const farmName = document.getElementById('nbFarm').value;
+    const pen = document.getElementById('nbPen').value.trim() || '全場';
+    const underPen = document.getElementById('nbUnderPen').value.trim();
+    const batchCode = document.getElementById('nbBatchCode').value.trim();
+    const head = Number(document.getElementById('nbHead').value || 0);
+    const reportDate = document.getElementById('reportDate').value;
+    if (!batchCode || head <= 0) { showToast('請填寫批次編號與頭數'); return; }
+
+    const batches = getBatches();
+    const newId = `${farmName}_${underPen}_${batchCode}_${head}_${Date.now().toString().slice(-3)}`;
+    batches.unshift({
+      id: newId, farm: farmName, stage: farmName.includes('肉豬') ? 'finisher' : 'nursery',
+      pen, underPen, batchCode, initHead: head, extraIn: 0, outHead: 0, sellHead: 0,
+      dead: 0, euth: 0, lost: 0, treat: 0, isolate: 0, wkDeadBase: 0, weekly: { '1': 0 }, status: 'active'
+    });
+    setBatches(batches);
+    enqueueEvent({
+      ts: new Date().toISOString(), date: reportDate, staff, farm: farmName,
+      batchTitle: `${pen}欄${underPen?'('+underPen+')':''}-${batchCode}批`,
+      type: '新入舍', deltaDead: 0, deltaTreat: 0, deltaIso: 0, moveCount: head, targetDesc: '新進場'
+    });
+    document.getElementById('modalNewBatch').classList.remove('open');
+    document.getElementById('nbPen').value = '';
+    document.getElementById('nbUnderPen').value = '';
+    document.getElementById('nbBatchCode').value = '';
+    document.getElementById('nbHead').value = '';
+    currentFarm = farmName;
+    document.getElementById('farmSelect').value = farmName;
+    renderBatchCards();
+    showToast(`已建立：${farmName} ${batchCode}批`);
+    return;
+  }
+
+  if (target.id === 'btnConfirmAllZero') {
+    const batches = getBatches().filter(b => b.farm === currentFarm && b.status === 'active');
+    batches.forEach(b => { if (!dailyDead[b.id]) zeroConfirmed[b.id] = true; });
+    renderBatchCards();
+    showToast('已確認其餘批次 0死');
+    return;
+  }
+
+  if (target.id === 'btnRetrySync') { flushSyncQueue(); return; }
+
+  if (target.id === 'btnSaveDaily') {
+    const staff = document.getElementById('staffSelect').value;
+    if (!staff || staff === '__ADD_NEW__') { showToast('請先新增填報人'); return; }
+    const reportDate = document.getElementById('reportDate').value;
+    const batches = getBatches();
+    const st = getFarmStats(currentFarm);
+    let updatedCount = 0;
+
+    batches.forEach(b => {
+      if (b.farm !== currentFarm || b.status !== 'active') return;
+      const d = Number(dailyDead[b.id] || 0);
+      const tr = Number(dailyTreat[b.id] || 0);
+      const iso = Number(dailyIso[b.id] || 0);
+      const isZero = !!zeroConfirmed[b.id];
+
+      if (d > 0 || tr > 0 || iso > 0 || isZero) {
+        b.dead = (Number(b.dead) || 0) + d;
+        b.treat = (Number(b.treat) || 0) + tr;
+        b.isolate = (Number(b.isolate) || 0) + iso;
+        b.wkDeadBase = (Number(b.wkDeadBase) || 0) + d;
+
+        if (!b.weekly) b.weekly = {};
+        const wkKeys = Object.keys(b.weekly).map(Number).filter(n => !isNaN(n));
+        const curWk = wkKeys.length > 0 ? Math.max(...wkKeys) : 1;
+        b.weekly[String(curWk)] = (Number(b.weekly[String(curWk)]) || 0) + d;
+
+        const denom = (Number(b.initHead) || 0) + (Number(b.extraIn) || 0);
+        const wkPct = denom > 0 ? ((b.wkDeadBase / denom) * 100) : 0;
+        const dayPct = denom > 0 ? ((d / denom) * 100) : 0;
+        const alertLevel = ((wkPct > st.r_wk && b.wkDeadBase > 0) || (dayPct > st.r_day && d > 0))
+          ? '紅燈(>3σ)'
+          : (((wkPct > st.y_wk && b.wkDeadBase > 0) || (dayPct > st.y_day && d > 0)) ? '黃燈(>1.5σ)' : '正常');
+
+        enqueueEvent({
+          ts: new Date().toISOString(), date: reportDate, staff, farm: b.farm,
+          batchTitle: formatBatchTitle(b), type: '日常紀錄',
+          deltaDead: d, deltaTreat: tr, deltaIso: iso, moveCount: 0,
+          wkTotalDead: b.wkDeadBase, wkRatePct: wkPct.toFixed(2) + '%',
+          alertLevel, remainAlive: calcCurrentAlive(b),
+          survRate: calcSurvivalRate(b).toFixed(2) + '%'
+        });
+
+        dailyDead[b.id] = 0;
+        dailyTreat[b.id] = 0;
+        dailyIso[b.id] = 0;
+        zeroConfirmed[b.id] = false;
+        updatedCount++;
+      }
+    });
+
+    if (updatedCount === 0) { showToast('請先輸入頭數或點「0死」'); return; }
+    setBatches(batches);
+    renderBatchCards();
+    showToast(`已儲存 ${currentFarm} ${updatedCount} 筆紀錄`);
+    return;
+  }
+
+  const action = target.dataset.action;
+  const id = target.dataset.id;
+  if (!action || !id) return;
+
+  if (action === 'plus') {
+    dailyDead[id] = Number(dailyDead[id] || 0) + 1;
+    zeroConfirmed[id] = true;
+    renderBatchCards();
+  } else if (action === 'minus') {
+    dailyDead[id] = Math.max(0, Number(dailyDead[id] || 0) - 1);
+    renderBatchCards();
+  } else if (action === 'zero-ok') {
+    zeroConfirmed[id] = !zeroConfirmed[id];
+    renderBatchCards();
+  } else if (action === 'move-pen' || action === 'sell-pig') {
+    openMoveModal(action, id);
+  } else if (action === 'open-clear') {
+    openClearModal(id);
+  } else if (action === 'confirm-move') {
+    const staff = document.getElementById('staffSelect').value;
+    if (!staff || staff === '__ADD_NEW__') { showToast('請先新增填報人'); return; }
+    const reportDate = document.getElementById('reportDate').value;
+    const mtype = target.dataset.mtype;
+    const cnt = Number(document.getElementById('mvCount')?.value || 0);
+    const batches = getBatches();
+    const src = batches.find(x => x.id === id);
+    if (!src || cnt <= 0 || cnt > calcCurrentAlive(src)) { showToast('頭數不正確'); return; }
+
+    if (mtype === 'move') {
+      const tgtVal = document.getElementById('mvTarget').value;
+      let targetDesc = '';
+      if (tgtVal === '__OUT_FARM__') {
+        const outFarm = document.getElementById('mvOutFarmName').value.trim() || '外場';
+        src.outHead = (Number(src.outHead) || 0) + cnt;
+        targetDesc = `轉出至 ${outFarm}`;
+        if (FARM_LIST.includes(outFarm)) {
+          batches.unshift({
+            id: `${outFarm}_${src.farm}_${src.batchCode}_${cnt}_${Date.now().toString().slice(-3)}`,
+            farm: outFarm, stage: outFarm.includes('肉豬') ? 'finisher' : 'nursery',
+            pen: src.farm, underPen: src.underPen, batchCode: src.batchCode,
+            initHead: cnt, extraIn: 0, outHead: 0, sellHead: 0, dead: 0, euth: 0, lost: 0,
+            treat: 0, isolate: 0, wkDeadBase: 0, weekly: { '1': 0 }, status: 'active'
+          });
+        }
+      } else {
+        const tgt = batches.find(x => x.id === tgtVal);
+        if (!tgt) return;
+        src.outHead = (Number(src.outHead) || 0) + cnt;
+        tgt.extraIn = (Number(tgt.extraIn) || 0) + cnt;
+        targetDesc = `移入 [${tgt.farm}] ${formatBatchTitle(tgt)}`;
+      }
+      enqueueEvent({
+        ts: new Date().toISOString(), date: reportDate, staff, farm: src.farm,
+        batchTitle: formatBatchTitle(src), type: '移棟/移出',
+        deltaDead: 0, deltaTreat: 0, deltaIso: 0, moveCount: cnt, targetDesc,
+        remainAlive: calcCurrentAlive(src)
+      });
+      showToast(`已登錄移出 ${cnt} 頭`);
+    } else if (mtype === 'sell') {
+      const note = document.getElementById('mvSellNote')?.value.trim() || '出售';
+      src.sellHead = (Number(src.sellHead) || 0) + cnt;
+      enqueueEvent({
+        ts: new Date().toISOString(), date: reportDate, staff, farm: src.farm,
+        batchTitle: formatBatchTitle(src), type: '出售',
+        deltaDead: 0, deltaTreat: 0, deltaIso: 0, moveCount: cnt, targetDesc: note,
+        remainAlive: calcCurrentAlive(src)
+      });
+      showToast(`已登錄出售 ${cnt} 頭`);
+    }
+
+    setBatches(batches);
+    document.getElementById('modalMove').classList.remove('open');
+    renderBatchCards();
+  } else if (action === 'confirm-clear') {
+    const staff = document.getElementById('staffSelect').value;
+    if (!staff || staff === '__ADD_NEW__') { showToast('請先新增填報人'); return; }
+    const reportDate = document.getElementById('reportDate').value;
+    const batches = getBatches();
+    const src = batches.find(x => x.id === id);
+    if (!src) return;
+
+    const m = Number(document.getElementById('clrMainOut')?.value || 0);
+    const mNote = document.getElementById('clrMainNote')?.value.trim() || '正常移出/出售';
+    const g = Number(document.getElementById('clrGrade')?.value || 0);
+    const e = Number(document.getElementById('clrEuth')?.value || 0);
+    const l = Number(document.getElementById('clrLost')?.value || 0);
+    const rem = calcCurrentAlive(src);
+    if (m + g + e + l !== rem) { showToast('請先分配完剩餘頭數'); return; }
+
+    let descList = [];
+    if (m > 0) {
+      src.sellHead = (Number(src.sellHead) || 0) + m;
+      descList.push(`${mNote}:${m}`);
+    }
+    if (g > 0) {
+      src.outHead = (Number(src.outHead) || 0) + g;
+      const gId = document.getElementById('clrGradeTarget')?.value;
+      const gTgt = batches.find(x => x.id === gId);
+      if (gTgt) {
+        gTgt.extraIn = (Number(gTgt.extraIn) || 0) + g;
+        descList.push(`留級至[${gTgt.farm}]${gTgt.batchCode}批:${g}`);
+      }
+    }
+    if (e > 0) { src.euth = (Number(src.euth) || 0) + e; descList.push(`安樂死:${e}`); }
+    if (l > 0) { src.lost = (Number(src.lost) || 0) + l; descList.push(`遺失:${l}`); }
+    src.status = 'cleared';
+    src.clearDate = reportDate;
+
+    enqueueEvent({
+      ts: new Date().toISOString(), date: reportDate, staff, farm: src.farm,
+      batchTitle: formatBatchTitle(src), type: '出清',
+      deltaDead: e, deltaTreat: 0, deltaIso: 0, moveCount: rem,
+      targetDesc: descList.join(' / '), remainAlive: 0,
+      survRate: calcSurvivalRate(src).toFixed(2) + '%'
+    });
+
+    setBatches(batches);
+    document.getElementById('modalClear').classList.remove('open');
+    renderBatchCards();
+    showToast(`${formatBatchTitle(src)} 已出清歸零`);
+  }
+});
+
+document.addEventListener('change', (e) => {
+  const t = e.target;
+  if (t.id === 'farmSelect') {
+    currentFarm = t.value;
+    localStorage.setItem(STORAGE_KEYS.DEFAULT_FARM, currentFarm);
+    renderBatchCards();
+    return;
+  }
+  if (t.id === 'boardFarmSelect') {
+    renderEmployeeBoard();
+    return;
+  }
+  if (t.id === 'staffSelect') {
+    if (t.value === '__ADD_NEW__') {
+      document.getElementById('newStaffBox').classList.remove('hidden');
+      document.getElementById('btnCancelStaff').classList.remove('hidden');
+      document.getElementById('newStaffInput').focus();
+    } else if (t.value) {
+      localStorage.setItem(STORAGE_KEYS.LAST_STAFF, t.value);
+    }
+    return;
+  }
+  if (t.dataset.action === 'input-dead') {
+    dailyDead[t.dataset.id] = Math.max(0, Math.floor(Number(t.value || 0)));
+    zeroConfirmed[t.dataset.id] = true;
+    renderBatchCards();
+  } else if (t.dataset.action === 'input-treat') {
+    dailyTreat[t.dataset.id] = Math.max(0, Math.floor(Number(t.value || 0)));
+  } else if (t.dataset.action === 'input-iso') {
+    dailyIso[t.dataset.id] = Math.max(0, Math.floor(Number(t.value || 0)));
+  }
+});
+
+document.getElementById('newStaffInput').addEventListener('keydown', (e) => {
+  if (e.key === 'Enter') addNewStaff();
+});
+
+window.addEventListener('online', flushSyncQueue);
+window.addEventListener('offline', flushSyncQueue);
+
+(function init() {
+  document.getElementById('reportDate').value = new Date().toISOString().slice(0, 10);
+  initFarmDropdowns();
+  renderStaffSelect();
+  renderBatchCards();
+  flushSyncQueue();
+})();
+</script>
+</body>
+</html>

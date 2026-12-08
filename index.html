@@ -250,18 +250,27 @@
   }
 
   /* =========================================================
-     100% 還原紙本「豬隻欄位日報表」8天雙層（上4天＋下4天）黑白格式
+     100% 還原紙本「豬隻欄位日報表」8天雙層高解析圖片輸出與自適應寬度表格
      ========================================================= */
   .paper-scroll-box {
     width: 100%;
     overflow-x: auto;
     border: 2px solid #000;
     background: #fff;
-    padding: 8px;
+    padding: 6px;
     margin-bottom: 8px;
+    text-align: center;
+  }
+  .paper-img-preview {
+    max-width: 100%;
+    height: auto;
+    display: block;
+    margin: 0 auto;
+    border: 1px solid #000;
   }
   .paper-canvas {
-    min-width: 980px; /* 確保在手機上橫向滑動也能保持完整紙本 8 天比例不擠壓 */
+    display: inline-block;
+    min-width: max-content;
     color: #000;
     background: #fff;
   }
@@ -283,20 +292,18 @@
     font-weight: 700;
   }
   .paper-grid-table {
-    width: 100%;
+    width: max-content;
     border-collapse: collapse;
-    table-layout: fixed;
-    font-size: 11px;
+    table-layout: auto;
+    font-size: 12px;
     text-align: center;
     color: #000;
     margin-bottom: 8px;
   }
   .paper-grid-table th, .paper-grid-table td {
     border: 1px solid #000;
-    padding: 3px 1px;
-    height: 22px;
-    overflow: hidden;
-    text-overflow: ellipsis;
+    padding: 4px 6px;
+    height: 24px;
     white-space: nowrap;
   }
   /* 粗線分隔左側基本資訊區與右側 4 天區 */
@@ -406,22 +413,24 @@
       <span>📋 豬隻欄位日報表（8天雙層格式確認）</span>
       <button type="button" class="btn-sm btn-light" data-close-modal="modalPaperReport">✕ 返回修改</button>
     </div>
-    <div style="font-size:12px;color:#475569;margin-bottom:6px;display:flex;justify-content:space-between;align-items:center;">
-      <span>👈 左右滑動可檢視完整 8 天紀錄（左邊兩區已自動帶入）</span>
+    <div style="font-size:12px;color:#475569;margin-bottom:6px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:4px;">
+      <span>🖼️ 已自動轉為高解析電子日報表圖片（依字數自動撐開格子）</span>
       <span id="blockRangeLabel" style="font-weight:800;color:#0f766e;"></span>
     </div>
 
     <div class="paper-scroll-box">
-      <div id="paperSheetContainer" class="paper-canvas"></div>
+      <img id="paperImagePreview" class="paper-img-preview" alt="豬隻欄位日報表圖片">
+      <div id="paperSheetContainer" class="paper-canvas hidden"></div>
     </div>
 
     <div class="form-group" style="margin-bottom:6px;">
-      <input type="text" id="paperMemoInput" placeholder="當日異動 / 飼料 / 疫苗備註（選填，將寫入該日表格下方備註列）" oninput="refreshPaperMemo()">
+      <input type="text" id="paperMemoInput" placeholder="當日異動 / 飼料 / 疫苗備註（選填，輸入即時更新圖片）" oninput="refreshPaperMemo()">
     </div>
 
-    <div class="confirm-btn-row">
-      <button type="button" id="btnConfirmUploadOnly" class="submit-btn" style="background:#0f766e;">☁️ 確認上傳儲存</button>
-      <button type="button" id="btnUploadAndShareLine" class="btn-line-share">📤 上傳並分享到 LINE</button>
+    <div style="display:grid;grid-template-columns:1fr 1fr 1.3fr;gap:6px;margin-top:6px;">
+      <button type="button" id="btnConfirmUploadOnly" class="submit-btn" style="background:#0f766e;font-size:13px;">☁️ 僅上傳儲存</button>
+      <button type="button" id="btnDownloadPaperPng" class="submit-btn" style="background:#334155;font-size:13px;">📥 下載圖片</button>
+      <button type="button" id="btnUploadAndShareLine" class="btn-line-share" style="font-size:13px;">📤 上傳並傳LINE圖片</button>
     </div>
   </div>
 </div>
@@ -899,6 +908,391 @@ function buildFourDayHalfTable(batches, fourDays, todayIsoDate, todayStaff, incl
   return `<table class="paper-grid-table"><thead>${headRow1}${headRow2}</thead><tbody>${bodyRows}${sumRow}${cumRow}${memoRow}</tbody></table>`;
 }
 
+
+// ==========================================
+// 高解析度動態欄寬 Canvas 繪圖引擎（8天雙層紙本同款 PNG 圖片，字數自動撐開格子不裁切）
+// ==========================================
+let latestReportBlob = null;
+let latestReportDataUrl = '';
+let latestReportFilename = '豬隻欄位日報表.png';
+
+function drawFourDayHalfOnCanvas(ctx, startX, startY, batches, fourDays, todayIsoDate, todayStaff, includePendingInputs, dayHistory, memoToday) {
+  const fontRegular = '14px "Noto Sans TC", "Microsoft JhengHei", sans-serif';
+  const fontBold = 'bold 14px "Noto Sans TC", "Microsoft JhengHei", sans-serif';
+  const fontHeader = 'bold 13px "Noto Sans TC", "Microsoft JhengHei", sans-serif';
+  const fontMemo = 'bold 13px "Noto Sans TC", "Microsoft JhengHei", sans-serif';
+
+  const padX = 12; // 每個儲存格左右保留充足留白，絕不吃字
+  const rowH = 30;
+  const headH1 = 30;
+  const headH2 = 28;
+
+  // 1. 準備每一列的資料陣列（共 6 + 4*7 = 34 欄）
+  const leftHeaders = ['欄位', 'V', '下高床V', '批次', '均重', '頭數'];
+  const subHeaders = ['移入', '移出', '出售', '療', '隔', 'D', '合計'];
+
+  const minDataRows = Math.max(7, batches.length);
+  const gridRows = []; // each item: { cells: string[34], isToday: boolean[34], isSum: boolean, isCum: boolean, isMemo: boolean, memoSpans: {text, isToday}[4] }
+
+  let initHeadSum = 0;
+  batches.forEach(b => { initHeadSum += (Number(b.initHead) || 0); });
+
+  for (let rIdx = 0; rIdx < minDataRows; rIdx++) {
+    const b = batches[rIdx];
+    const rowCells = new Array(34).fill('');
+    const isTodayArr = new Array(34).fill(false);
+
+    if (b) {
+      rowCells[0] = String(b.pen || '');
+      rowCells[1] = String(b.vVal || '');
+      rowCells[2] = String(b.underPen || '');
+      rowCells[3] = String(b.batchCode || '');
+      rowCells[4] = String(b.avgWt || '');
+      rowCells[5] = String(b.initHead || '');
+
+      fourDays.forEach((dObj, dIdx) => {
+        const baseCol = 6 + dIdx * 7;
+        if (!dObj.iso) return;
+        const isT = dObj.iso === todayIsoDate;
+        for (let k = 0; k < 7; k++) isTodayArr[baseCol + k] = isT;
+
+        if (isT) {
+          const mv = getTodayMove(todayIsoDate, b.id);
+          const dVal = includePendingInputs ? Number(dailyDead[b.id] || 0) : 0;
+          const tVal = includePendingInputs ? Number(dailyTreat[b.id] || 0) : 0;
+          const iVal = includePendingInputs ? Number(dailyIso[b.id] || 0) : 0;
+          const aliveNow = Math.max(0, calcCurrentAlive(b) - dVal);
+
+          rowCells[baseCol + 0] = mv.in ? String(mv.in) : '';
+          rowCells[baseCol + 1] = mv.out ? String(mv.out) : '';
+          rowCells[baseCol + 2] = mv.sell ? String(mv.sell) : '';
+          rowCells[baseCol + 3] = tVal ? String(tVal) : '';
+          rowCells[baseCol + 4] = iVal ? String(iVal) : '';
+          rowCells[baseCol + 5] = dVal ? String(dVal) : '';
+          rowCells[baseCol + 6] = String(aliveNow);
+        } else {
+          const rec = dayHistory[`${currentFarm}_${dObj.iso}`];
+          const rowRec = rec && rec.rows ? rec.rows[b.id] : null;
+          if (rowRec) {
+            rowCells[baseCol + 0] = rowRec.in ? String(rowRec.in) : '';
+            rowCells[baseCol + 1] = rowRec.out ? String(rowRec.out) : '';
+            rowCells[baseCol + 2] = rowRec.sell ? String(rowRec.sell) : '';
+            rowCells[baseCol + 3] = rowRec.treat ? String(rowRec.treat) : '';
+            rowCells[baseCol + 4] = rowRec.iso ? String(rowRec.iso) : '';
+            rowCells[baseCol + 5] = rowRec.dead ? String(rowRec.dead) : '';
+            rowCells[baseCol + 6] = rowRec.alive !== undefined ? String(rowRec.alive) : '';
+          }
+        }
+      });
+    }
+    gridRows.push({ cells: rowCells, isToday: isTodayArr, type: 'data' });
+  }
+
+  // 計算「合計」與「累計」列數值
+  const sumCells = new Array(34).fill('');
+  sumCells[0] = '合計';
+  sumCells[5] = initHeadSum ? String(initHeadSum) : '';
+
+  const cumInfo = []; // per day: { outSellStr, deadStr, aliveStr, hasData, isToday }
+  const dayDateTitles = []; // per day: { title, isToday }
+
+  fourDays.forEach((dObj, dIdx) => {
+    const baseCol = 6 + dIdx * 7;
+    if (!dObj.iso) {
+      dayDateTitles.push({ title: '', isToday: false });
+      cumInfo.push({ hasData: false, isToday: false });
+      return;
+    }
+    const isT = dObj.iso === todayIsoDate;
+    if (isT) {
+      dayDateTitles.push({ title: `${dObj.label}（${todayStaff}）`, isToday: true });
+    } else {
+      const rec = dayHistory[`${currentFarm}_${dObj.iso}`];
+      const stf = rec && rec.staff ? `（${rec.staff}）` : '';
+      dayDateTitles.push({ title: `${dObj.label}${stf}`, isToday: false });
+    }
+
+    let sIn = 0, sOut = 0, sSell = 0, sTreat = 0, sIso = 0, sDead = 0, sAlive = 0;
+    let hasAny = false;
+    batches.forEach(b => {
+      if (isT) {
+        hasAny = true;
+        const mv = getTodayMove(todayIsoDate, b.id);
+        const dVal = includePendingInputs ? Number(dailyDead[b.id] || 0) : 0;
+        const tVal = includePendingInputs ? Number(dailyTreat[b.id] || 0) : 0;
+        const iVal = includePendingInputs ? Number(dailyIso[b.id] || 0) : 0;
+        sIn += mv.in; sOut += mv.out; sSell += mv.sell;
+        sTreat += tVal; sIso += iVal; sDead += dVal;
+        sAlive += Math.max(0, calcCurrentAlive(b) - dVal);
+      } else {
+        const rec = dayHistory[`${currentFarm}_${dObj.iso}`];
+        const rowRec = rec && rec.rows ? rec.rows[b.id] : null;
+        if (rowRec) {
+          hasAny = true;
+          sIn += Number(rowRec.in || 0);
+          sOut += Number(rowRec.out || 0);
+          sSell += Number(rowRec.sell || 0);
+          sTreat += Number(rowRec.treat || 0);
+          sIso += Number(rowRec.iso || 0);
+          sDead += Number(rowRec.dead || 0);
+          sAlive += Number(rowRec.alive || 0);
+        }
+      }
+    });
+
+    const totalCumOutSell = batches.reduce((acc, b) => acc + (Number(b.outHead)||0) + (Number(b.sellHead)||0), 0);
+    const totalCumDead = batches.reduce((acc, b) => acc + (Number(b.dead)||0) + (Number(b.euth)||0) + (isT && includePendingInputs ? Number(dailyDead[b.id]||0) : 0), 0);
+
+    if (hasAny) {
+      sumCells[baseCol + 0] = sIn ? String(sIn) : '';
+      sumCells[baseCol + 1] = sOut ? String(sOut) : '';
+      sumCells[baseCol + 2] = sSell ? String(sSell) : '';
+      sumCells[baseCol + 3] = sTreat ? String(sTreat) : '';
+      sumCells[baseCol + 4] = sIso ? String(sIso) : '';
+      sumCells[baseCol + 5] = String(sDead);
+      sumCells[baseCol + 6] = String(sAlive);
+      cumInfo.push({
+        hasData: true, isToday: isT,
+        outSellStr: totalCumOutSell ? String(totalCumOutSell) : '',
+        deadStr: String(totalCumDead),
+        aliveStr: String(sAlive)
+      });
+    } else {
+      cumInfo.push({ hasData: false, isToday: isT });
+    }
+  });
+
+  // 2. 動態量測每一欄所需最大寬度（確保任何字數都不會被吃掉！）
+  const colWidths = new Array(34).fill(32);
+  ctx.font = fontHeader;
+  for (let c = 0; c < 6; c++) {
+    colWidths[c] = Math.max(colWidths[c], Math.ceil(ctx.measureText(leftHeaders[c]).width) + padX);
+  }
+  for (let d = 0; d < 4; d++) {
+    for (let k = 0; k < 7; k++) {
+      const cIdx = 6 + d * 7 + k;
+      colWidths[cIdx] = Math.max(colWidths[cIdx], Math.ceil(ctx.measureText(subHeaders[k]).width) + padX);
+    }
+  }
+
+  ctx.font = fontBold;
+  gridRows.forEach(r => {
+    for (let c = 0; c < 34; c++) {
+      if (r.cells[c]) {
+        colWidths[c] = Math.max(colWidths[c], Math.ceil(ctx.measureText(r.cells[c]).width) + padX);
+      }
+    }
+  });
+  for (let c = 0; c < 34; c++) {
+    if (sumCells[c]) {
+      colWidths[c] = Math.max(colWidths[c], Math.ceil(ctx.measureText(sumCells[c]).width) + padX);
+    }
+  }
+
+  // 檢查「日期標題」與「備註文字」是否比該天 7 欄總寬還寬，若是則自動等比例撐開該天 7 欄！
+  fourDays.forEach((dObj, dIdx) => {
+    const baseCol = 6 + dIdx * 7;
+    let daySpanW = 0;
+    for (let k = 0; k < 7; k++) daySpanW += colWidths[baseCol + k];
+
+    const titleText = dayDateTitles[dIdx].title || '';
+    const memoTxt = (dObj.iso === todayIsoDate)
+      ? (memoToday || '')
+      : ((dayHistory[`${currentFarm}_${dObj.iso}`]?.memo) || '');
+
+    ctx.font = fontBold;
+    const reqTitleW = titleText ? Math.ceil(ctx.measureText(titleText).width) + 18 : 0;
+    const reqMemoW = memoTxt ? Math.ceil(ctx.measureText(memoTxt).width) + 18 : 0;
+    const reqMax = Math.max(reqTitleW, reqMemoW);
+
+    if (reqMax > daySpanW) {
+      const extraPerCol = Math.ceil((reqMax - daySpanW) / 7);
+      for (let k = 0; k < 7; k++) colWidths[baseCol + k] += extraPerCol;
+    }
+  });
+
+  // 計算各欄 X 座標
+  const colX = [startX];
+  for (let c = 0; c < 34; c++) colX.push(colX[c] + colWidths[c]);
+  const totalW = colX[34] - startX;
+
+  // 輔助畫格線與置中文字函式
+  function drawCell(x, y, w, h, text, opts = {}) {
+    if (opts.fill) {
+      ctx.fillStyle = opts.fill;
+      ctx.fillRect(x, y, w, h);
+    }
+    ctx.strokeStyle = '#000000';
+    ctx.lineWidth = 1;
+    ctx.strokeRect(x, y, w, h);
+
+    if (text !== undefined && text !== null && String(text) !== '') {
+      ctx.fillStyle = opts.color || '#000000';
+      ctx.font = opts.font || fontRegular;
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText(String(text), x + w / 2, y + h / 2 + 1);
+    }
+  }
+
+  let curY = startY;
+
+  // 繪製表頭第一列（日期）
+  drawCell(colX[0], curY, colX[6] - colX[0], headH1, '日期', { font: fontBold, fill: '#f8fafc' });
+  for (let d = 0; d < 4; d++) {
+    const bCol = 6 + d * 7;
+    const eCol = bCol + 7;
+    const info = dayDateTitles[d];
+    drawCell(colX[bCol], curY, colX[eCol] - colX[bCol], headH1, info.title, {
+      font: fontBold,
+      fill: info.isToday ? '#fef08a' : '#f8fafc'
+    });
+  }
+  curY += headH1;
+
+  // 繪製表頭第二列（欄位/V/下高床V/批次/均重/頭數 + 移入..合計）
+  for (let c = 0; c < 6; c++) {
+    drawCell(colX[c], curY, colWidths[c], headH2, leftHeaders[c], { font: fontHeader, fill: '#f8fafc' });
+  }
+  for (let d = 0; d < 4; d++) {
+    const isT = dayDateTitles[d].isToday;
+    for (let k = 0; k < 7; k++) {
+      const cIdx = 6 + d * 7 + k;
+      drawCell(colX[cIdx], curY, colWidths[cIdx], headH2, subHeaders[k], {
+        font: fontHeader,
+        fill: isT ? '#fef08a' : '#f8fafc'
+      });
+    }
+  }
+  curY += headH2;
+
+  // 繪製資料列
+  gridRows.forEach(r => {
+    for (let c = 0; c < 34; c++) {
+      const isAliveCol = (c >= 6 && (c - 6) % 7 === 6);
+      const isBoldCol = (c === 0 || isAliveCol || (c >= 6 && (c - 6) % 7 === 5));
+      drawCell(colX[c], curY, colWidths[c], rowH, r.cells[c], {
+        font: isBoldCol ? fontBold : fontRegular,
+        fill: r.isToday[c] ? '#fefce8' : '#ffffff'
+      });
+    }
+    curY += rowH;
+  });
+
+  // 繪製「合計」列
+  drawCell(colX[0], curY, colX[5] - colX[0], rowH, '合計', { font: fontBold, fill: '#f8fafc' });
+  drawCell(colX[5], curY, colWidths[5], rowH, sumCells[5], { font: fontBold, fill: '#f8fafc' });
+  for (let d = 0; d < 4; d++) {
+    const isT = dayDateTitles[d].isToday;
+    for (let k = 0; k < 7; k++) {
+      const cIdx = 6 + d * 7 + k;
+      drawCell(colX[cIdx], curY, colWidths[cIdx], rowH, sumCells[cIdx], {
+        font: fontBold,
+        fill: isT ? '#fef9c3' : '#f8fafc'
+      });
+    }
+  }
+  curY += rowH;
+
+  // 繪製「累計」列
+  drawCell(colX[0], curY, colX[6] - colX[0], rowH, '累計', { font: fontBold, fill: '#f1f5f9' });
+  for (let d = 0; d < 4; d++) {
+    const bCol = 6 + d * 7;
+    const cm = cumInfo[d];
+    const fillC = cm.isToday ? '#fef9c3' : '#f1f5f9';
+    drawCell(colX[bCol], curY, colX[bCol + 3] - colX[bCol], rowH, cm.hasData ? cm.outSellStr : '', { font: fontBold, fill: fillC });
+    drawCell(colX[bCol + 3], curY, colX[bCol + 6] - colX[bCol + 3], rowH, cm.hasData ? cm.deadStr : '', { font: fontBold, fill: fillC });
+    drawCell(colX[bCol + 6], curY, colWidths[bCol + 6], rowH, cm.hasData ? cm.aliveStr : '', { font: fontBold, fill: fillC });
+  }
+  curY += rowH;
+
+  // 繪製「備註」列
+  drawCell(colX[0], curY, colX[6] - colX[0], rowH, '備註', { font: fontBold, fill: '#ffffff' });
+  for (let d = 0; d < 4; d++) {
+    const dObj = fourDays[d];
+    const bCol = 6 + d * 7;
+    const eCol = bCol + 7;
+    const isT = dObj.iso === todayIsoDate;
+    const memoTxt = isT
+      ? (memoToday || '')
+      : ((dObj.iso && dayHistory[`${currentFarm}_${dObj.iso}`]?.memo) || '');
+    drawCell(colX[bCol], curY, colX[eCol] - colX[bCol], rowH, memoTxt, {
+      font: fontMemo,
+      color: '#b91c1c',
+      fill: isT ? '#fefce8' : '#ffffff'
+    });
+  }
+  curY += rowH;
+
+  // 畫外框與垂直粗分隔線（左側基本資料區右邊界 + 每天7欄右邊界）
+  ctx.strokeStyle = '#000000';
+  ctx.lineWidth = 2.2;
+  ctx.strokeRect(startX, startY, totalW, curY - startY);
+  ctx.beginPath();
+  ctx.moveTo(colX[6], startY);
+  ctx.lineTo(colX[6], curY);
+  for (let d = 1; d <= 4; d++) {
+    const xLine = colX[6 + d * 7];
+    ctx.moveTo(xLine, startY);
+    ctx.lineTo(xLine, curY);
+  }
+  ctx.stroke();
+
+  return { endY: curY, totalW };
+}
+
+function generatePaperReportImage(batches, eightDays, reportDate, staff, includePendingInputs, dayHistory, memoToday) {
+  const top4Days = eightDays.slice(0, 4);
+  const bot4Days = eightDays.slice(4, 8);
+
+  // 先用離屏 Canvas 量測上下兩層各自所需的動態總寬度與總高度
+  const measureCanvas = document.createElement('canvas');
+  measureCanvas.width = 2400;
+  measureCanvas.height = 1400;
+  const mCtx = measureCanvas.getContext('2d');
+
+  const topMetrics = drawFourDayHalfOnCanvas(mCtx, 16, 52, batches, top4Days, reportDate, staff, includePendingInputs, dayHistory, memoToday);
+  const botMetrics = drawFourDayHalfOnCanvas(mCtx, 16, topMetrics.endY + 14, batches, bot4Days, reportDate, staff, includePendingInputs, dayHistory, memoToday);
+
+  const finalW = Math.max(topMetrics.totalW, botMetrics.totalW) + 32;
+  const finalH = botMetrics.endY + 18;
+  const dpr = 2; // 2x Retina 高清解析度，LINE 傳圖放大字體依然銳利清晰
+
+  const canvas = document.createElement('canvas');
+  canvas.width = finalW * dpr;
+  canvas.height = finalH * dpr;
+  const ctx = canvas.getContext('2d');
+  ctx.scale(dpr, dpr);
+
+  // 純白底色
+  ctx.fillStyle = '#ffffff';
+  ctx.fillRect(0, 0, finalW, finalH);
+
+  // 頂部標題列：場名（大字）＋ 豬隻欄位日報表（8天雙層）＋ 填報日期與人員
+  ctx.fillStyle = '#000000';
+  ctx.font = '900 24px "Noto Sans TC", "Microsoft JhengHei", sans-serif';
+  ctx.textAlign = 'left';
+  ctx.textBaseline = 'bottom';
+  ctx.fillText(currentFarm, 18, 42);
+
+  ctx.font = 'bold 14px "Noto Sans TC", "Microsoft JhengHei", sans-serif';
+  ctx.textAlign = 'right';
+  ctx.fillText(`豬隻欄位日報表（8天雙層） ｜ 填報日期：${reportDate}（${staff}）`, finalW - 18, 40);
+
+  // 正式繪製上4天與下4天
+  const topRes = drawFourDayHalfOnCanvas(ctx, 16, 52, batches, top4Days, reportDate, staff, includePendingInputs, dayHistory, memoToday);
+  drawFourDayHalfOnCanvas(ctx, 16, topRes.endY + 14, batches, bot4Days, reportDate, staff, includePendingInputs, dayHistory, memoToday);
+
+  latestReportDataUrl = canvas.toDataURL('image/png');
+  latestReportFilename = `${currentFarm}_欄位日報表_${reportDate}.png`;
+  const imgEl = document.getElementById('paperImagePreview');
+  if (imgEl) imgEl.src = latestReportDataUrl;
+
+  canvas.toBlob(blob => {
+    latestReportBlob = blob;
+  }, 'image/png');
+}
+
 function openPaperReportModal(includePendingInputs) {
   const staff = document.getElementById('staffSelect').value;
   if (!staff || staff === '__ADD_NEW__') {
@@ -919,34 +1313,16 @@ function openPaperReportModal(includePendingInputs) {
     ? `本張涵蓋：${validLabels[0]} ～ ${validLabels[validLabels.length - 1]}（共8天）`
     : '';
 
-  const topTableHtml = buildFourDayHalfTable(batches, top4Days, reportDate, staff, includePendingInputs, dayHistory, memoToday);
-  const botTableHtml = buildFourDayHalfTable(batches, bot4Days, reportDate, staff, includePendingInputs, dayHistory, memoToday);
-
-  document.getElementById('paperSheetContainer').innerHTML = `
-    <div class="paper-top-title">
-      <span class="paper-farm-big">${currentFarm}</span>
-      <span class="paper-sub-info">豬隻欄位日報表（8天雙層版）｜ 當日填報：${reportDate}（${staff}）</span>
-    </div>
-    ${topTableHtml}
-    ${botTableHtml}
-  `;
-
+  window._lastPreviewArgs = { batches, eightDays, reportDate, staff, includePendingInputs, dayHistory };
+  generatePaperReportImage(batches, eightDays, reportDate, staff, includePendingInputs, dayHistory, memoToday);
   document.getElementById('modalPaperReport').classList.add('open');
-
-  // 自動捲動到當天所在的欄位位置，方便員工第一眼對焦
-  setTimeout(() => {
-    const scrollBox = document.querySelector('.paper-scroll-box');
-    const todayCell = document.querySelector('.today-col-head');
-    if (scrollBox && todayCell) {
-      scrollBox.scrollLeft = Math.max(0, todayCell.offsetLeft - 180);
-    }
-  }, 60);
 }
 
 window.refreshPaperMemo = function() {
-  const cell = document.getElementById('todayPaperMemoCell');
-  const val = document.getElementById('paperMemoInput')?.value.trim() || '';
-  if (cell) cell.textContent = val;
+  if (!window._lastPreviewArgs) return;
+  const { batches, eightDays, reportDate, staff, includePendingInputs, dayHistory } = window._lastPreviewArgs;
+  const memoToday = document.getElementById('paperMemoInput')?.value.trim() || '';
+  generatePaperReportImage(batches, eightDays, reportDate, staff, includePendingInputs, dayHistory, memoToday);
 };
 
 function commitDailyData(shareToLineAfter) {
@@ -1045,26 +1421,51 @@ function commitDailyData(shareToLineAfter) {
     isPreviewCommitted = true;
   }
   setDayHistory(dayHistory);
+
+  // 重新產生已入帳後的最新 PNG 圖片供分享
+  const activeFarmBatches = getBatches().filter(b => b.farm === currentFarm && b.status === 'active');
+  const eightDays = getEightDayBlockDates(reportDate);
+  generatePaperReportImage(activeFarmBatches, eightDays, reportDate, staff, false, dayHistory, memoText);
+
   renderBatchCards();
-  document.getElementById('modalPaperReport').classList.remove('open');
 
   if (shareToLineAfter) {
     let shareText = `📋【${currentFarm} 欄位日報表】${dateShort}（${staff}）\n`;
-    shareText += `━━━━━━━━━━━━\n`;
-    shareText += lineLines.join('\n') + '\n';
-    shareText += `━━━━━━━━━━━━\n`;
     shareText += `今日死汰合計：${totalDeadToday} 頭｜全場存欄：${totalAliveNow} 頭`;
     if (memoText) shareText += `\n備註：${memoText}`;
 
-    const encoded = encodeURIComponent(shareText);
-    if (navigator.clipboard) {
-      navigator.clipboard.writeText(shareText).catch(()=>{});
+    // 優先呼叫手機原生圖片分享選單（可直接選 LINE 傳送 PNG 圖片檔）
+    if (latestReportBlob && navigator.canShare) {
+      const pngFile = new File([latestReportBlob], latestReportFilename, { type: 'image/png' });
+      if (navigator.canShare({ files: [pngFile] })) {
+        navigator.share({
+          files: [pngFile],
+          title: `${currentFarm} 欄位日報表`,
+          text: shareText
+        }).then(() => {
+          document.getElementById('modalPaperReport').classList.remove('open');
+          showToast('✔ 已上傳並完成圖片分享！');
+        }).catch(() => {
+          showToast('已儲存上傳！您也可長按上方圖片傳送至 LINE');
+        });
+        return;
+      }
     }
-    showToast('✔ 已上傳並開啟 LINE 分享！');
+
+    // 電腦版或不支援檔案分享的瀏覽器：自動下載 PNG 圖片並開啟 LINE
+    if (latestReportDataUrl) {
+      const a = document.createElement('a');
+      a.href = latestReportDataUrl;
+      a.download = latestReportFilename;
+      a.click();
+    }
+    document.getElementById('modalPaperReport').classList.remove('open');
+    showToast('✔ 已上傳並下載日報表圖片，正在開啟 LINE...');
     setTimeout(() => {
-      window.location.href = `https://line.me/R/msg/text/?${encoded}`;
-    }, 350);
+      window.location.href = `https://line.me/R/msg/text/?${encodeURIComponent(shareText)}`;
+    }, 500);
   } else {
+    document.getElementById('modalPaperReport').classList.remove('open');
     showToast('☁️ 已確認上傳並寫入 8 天日報表！');
   }
 }
@@ -1345,6 +1746,16 @@ document.addEventListener('click', (e) => {
     return;
   }
 
+  if (target.id === 'btnDownloadPaperPng') {
+    if (latestReportDataUrl) {
+      const a = document.createElement('a');
+      a.href = latestReportDataUrl;
+      a.download = latestReportFilename;
+      a.click();
+      showToast('📥 已下載高解析電子日報表圖片！');
+    }
+    return;
+  }
   if (target.id === 'btnConfirmUploadOnly') {
     commitDailyData(false);
     return;

@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>八場日常死汰與療隔登錄（員工端）</title>
+<title>豬隻欄位電子日報表（8天雙層紙本同款版）</title>
 <style>
   :root {
     --bg: #f8fafc;
@@ -23,7 +23,7 @@
     font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans TC", sans-serif;
     background: var(--bg);
     color: var(--text);
-    padding-bottom: calc(74px + env(safe-area-inset-bottom));
+    padding-bottom: calc(76px + env(safe-area-inset-bottom));
     width: 100%;
     overflow-x: hidden;
   }
@@ -62,10 +62,7 @@
     font-weight: 700;
     cursor: pointer;
   }
-  .nav-btn.active {
-    background: #fff;
-    color: #0f172a;
-  }
+  .nav-btn.active { background: #fff; color: #0f172a; }
 
   .control-bar {
     background: #fff;
@@ -156,14 +153,8 @@
     padding: 8px 10px;
     transition: background 0.15s;
   }
-  .barn-card.warn-yellow {
-    background: var(--yellow-bg) !important;
-    border-color: var(--yellow-border) !important;
-  }
-  .barn-card.warn-red {
-    background: var(--red-bg) !important;
-    border-color: var(--red-border) !important;
-  }
+  .barn-card.warn-yellow { background: var(--yellow-bg) !important; border-color: var(--yellow-border) !important; }
+  .barn-card.warn-red { background: var(--red-bg) !important; border-color: var(--red-border) !important; }
 
   .card-main {
     display: flex;
@@ -171,237 +162,184 @@
     justify-content: space-between;
     gap: 8px;
   }
-  .barn-meta {
-    display: flex;
-    flex-direction: column;
-    gap: 2px;
-  }
-  .barn-name {
-    font-size: 16px;
-    font-weight: 800;
-  }
-  .barn-sub {
-    font-size: 12px;
-    color: #475569;
-  }
+  .barn-meta { display: flex; flex-direction: column; gap: 2px; }
+  .barn-name { font-size: 16px; font-weight: 800; }
+  .barn-sub { font-size: 12px; color: #475569; }
 
-  .stepper {
-    display: flex;
-    align-items: center;
-    gap: 4px;
-  }
+  .stepper { display: flex; align-items: center; gap: 4px; }
   .step-btn {
-    width: 36px;
-    height: 36px;
-    border-radius: 8px;
-    border: 1px solid #cbd5e1;
-    background: #f8fafc;
-    font-size: 19px;
-    font-weight: 700;
-    color: #0f172a;
-    cursor: pointer;
-    display: flex;
-    align-items: center;
-    justify-content: center;
+    width: 36px; height: 36px; border-radius: 8px; border: 1px solid #cbd5e1; background: #f8fafc;
+    font-size: 19px; font-weight: 700; color: #0f172a; cursor: pointer; display: flex; align-items: center; justify-content: center;
   }
-  .step-btn.plus {
-    background: #0f172a;
-    color: #fff;
-    border-color: #0f172a;
-  }
+  .step-btn.plus { background: #0f172a; color: #fff; border-color: #0f172a; }
   .death-input {
-    width: 48px;
-    height: 36px;
-    text-align: center;
-    font-size: 17px;
-    font-weight: 800;
-    border: 1.5px solid #94a3b8;
-    border-radius: 8px;
-    padding: 0;
+    width: 48px; height: 36px; text-align: center; font-size: 17px; font-weight: 800;
+    border: 1.5px solid #94a3b8; border-radius: 8px; padding: 0;
   }
 
   .med-row {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 6px;
-    margin-top: 7px;
-    padding-top: 7px;
-    border-top: 1px dashed rgba(0,0,0,0.08);
+    display: grid; grid-template-columns: 1fr 1fr; gap: 6px;
+    margin-top: 7px; padding-top: 7px; border-top: 1px dashed rgba(0,0,0,0.08);
   }
   .med-box {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    background: rgba(248, 250, 252, 0.9);
-    border: 1px solid #cbd5e1;
-    border-radius: 7px;
-    padding: 3px 8px;
-    font-size: 13px;
-    font-weight: 700;
+    display: flex; align-items: center; justify-content: space-between;
+    background: rgba(248, 250, 252, 0.9); border: 1px solid #cbd5e1; border-radius: 7px;
+    padding: 3px 8px; font-size: 13px; font-weight: 700;
   }
   .med-box input {
-    width: 52px;
-    height: 28px;
-    text-align: center;
-    font-size: 15px;
-    font-weight: 800;
-    border: 1px solid #94a3b8;
-    border-radius: 6px;
-    padding: 0;
+    width: 52px; height: 28px; text-align: center; font-size: 15px; font-weight: 800;
+    border: 1px solid #94a3b8; border-radius: 6px; padding: 0;
   }
 
   .card-foot {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 5px;
-    margin-top: 7px;
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 5px; margin-top: 7px;
   }
   .mini-btn {
-    height: 30px;
-    border-radius: 6px;
-    border: 1px solid #cbd5e1;
-    background: rgba(255,255,255,0.85);
-    font-size: 13px;
-    font-weight: 700;
-    color: #334155;
-    cursor: pointer;
+    height: 30px; border-radius: 6px; border: 1px solid #cbd5e1; background: rgba(255,255,255,0.85);
+    font-size: 13px; font-weight: 700; color: #334155; cursor: pointer;
   }
-  .mini-btn.zero-done {
-    background: #dcfce7;
-    border-color: #86efac;
-    color: #166534;
-  }
-  .mini-btn.clear {
-    color: #be123c;
-    border-color: #fecdd3;
-    background: #fff1f2;
-  }
+  .mini-btn.zero-done { background: #dcfce7; border-color: #86efac; color: #166534; }
+  .mini-btn.clear { color: #be123c; border-color: #fecdd3; background: #fff1f2; }
 
   .bottom-bar {
-    position: fixed;
-    bottom: 0;
-    left: 0;
-    right: 0;
-    background: #fff;
-    border-top: 1px solid var(--border);
-    padding: 8px 10px calc(8px + env(safe-area-inset-bottom));
-    display: flex;
-    gap: 8px;
-    z-index: 40;
+    position: fixed; bottom: 0; left: 0; right: 0; background: #fff; border-top: 1px solid var(--border);
+    padding: 8px 10px calc(8px + env(safe-area-inset-bottom)); display: flex; gap: 8px; z-index: 40;
   }
   .submit-btn {
-    flex: 1;
-    height: 44px;
-    border: none;
-    border-radius: 9px;
-    background: #0f766e;
-    color: #fff;
-    font-size: 15px;
-    font-weight: 800;
-    cursor: pointer;
+    flex: 1; height: 44px; border: none; border-radius: 9px; background: #0f766e; color: #fff;
+    font-size: 15px; font-weight: 800; cursor: pointer;
   }
   .retry-btn {
-    height: 44px;
-    padding: 0 12px;
-    border: none;
-    border-radius: 9px;
-    background: #d97706;
-    color: #fff;
-    font-size: 13px;
-    font-weight: 700;
-    display: none;
+    height: 44px; padding: 0 12px; border: none; border-radius: 9px; background: #d97706;
+    color: #fff; font-size: 13px; font-weight: 700; display: none;
   }
 
+  /* 員工育成率看板 */
   .dash-wrap { padding: 10px; }
-  .kpi-grid {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 8px;
-    margin-bottom: 10px;
-  }
-  .kpi-box {
-    background: #fff;
-    border-radius: 10px;
-    padding: 10px 12px;
-    border: 1px solid var(--border);
-  }
+  .kpi-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-bottom: 10px; }
+  .kpi-box { background: #fff; border-radius: 10px; padding: 10px 12px; border: 1px solid var(--border); }
   .kpi-label { font-size: 12px; color: var(--muted); }
   .kpi-val { font-size: 22px; font-weight: 800; margin-top: 2px; }
   .rank-card {
-    background: #fff;
-    border-radius: 9px;
-    padding: 9px 12px;
-    margin-bottom: 6px;
-    border: 1px solid var(--border);
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
+    background: #fff; border-radius: 9px; padding: 9px 12px; margin-bottom: 6px; border: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: space-between;
   }
-  .prog-track {
-    width: 100%;
-    height: 6px;
-    background: #e2e8f0;
-    border-radius: 999px;
-    overflow: hidden;
-    margin-top: 5px;
-  }
+  .prog-track { width: 100%; height: 6px; background: #e2e8f0; border-radius: 999px; overflow: hidden; margin-top: 5px; }
   .prog-fill { height: 100%; border-radius: 999px; }
 
+  /* 彈窗共用 */
   .modal-backdrop {
-    position: fixed;
-    inset: 0;
-    background: rgba(15, 23, 42, 0.55);
-    display: none;
-    align-items: flex-end;
-    justify-content: center;
-    z-index: 60;
+    position: fixed; inset: 0; background: rgba(15, 23, 42, 0.72); display: none;
+    align-items: flex-end; justify-content: center; z-index: 60;
   }
   .modal-backdrop.open { display: flex; }
   .modal-sheet {
-    background: #fff;
-    width: 100%;
-    max-height: 90vh;
-    overflow-y: auto;
-    border-radius: 16px 16px 0 0;
-    padding: 16px;
+    background: #fff; width: 100%; max-height: 95vh; overflow-y: auto;
+    border-radius: 14px 14px 0 0; padding: 12px;
   }
   .modal-title {
-    font-size: 16px;
-    font-weight: 800;
-    margin: 0 0 12px 0;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
+    font-size: 15px; font-weight: 800; margin: 0 0 8px 0;
+    display: flex; justify-content: space-between; align-items: center;
   }
   .form-group { margin-bottom: 10px; }
   .form-group label { display: block; font-size: 13px; font-weight: 700; margin-bottom: 4px; color: #334155; }
   .form-group input, .form-group select { width: 100%; }
   .balance-box {
-    background: #f8fafc;
-    border: 1px solid #cbd5e1;
-    border-radius: 8px;
-    padding: 8px 10px;
-    margin-bottom: 10px;
-    font-size: 13px;
-    font-weight: 700;
+    background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 8px; padding: 8px 10px;
+    margin-bottom: 10px; font-size: 13px; font-weight: 700; display: flex; justify-content: space-between;
+  }
+
+  /* =========================================================
+     100% 還原紙本「豬隻欄位日報表」8天雙層（上4天＋下4天）黑白格式
+     ========================================================= */
+  .paper-scroll-box {
+    width: 100%;
+    overflow-x: auto;
+    border: 2px solid #000;
+    background: #fff;
+    padding: 8px;
+    margin-bottom: 8px;
+  }
+  .paper-canvas {
+    min-width: 980px; /* 確保在手機上橫向滑動也能保持完整紙本 8 天比例不擠壓 */
+    color: #000;
+    background: #fff;
+  }
+  .paper-top-title {
     display: flex;
     justify-content: space-between;
+    align-items: flex-end;
+    margin-bottom: 4px;
+    font-weight: 900;
+    color: #000;
   }
+  .paper-farm-big {
+    font-size: 22px;
+    letter-spacing: 3px;
+    padding-left: 4px;
+  }
+  .paper-sub-info {
+    font-size: 12px;
+    font-weight: 700;
+  }
+  .paper-grid-table {
+    width: 100%;
+    border-collapse: collapse;
+    table-layout: fixed;
+    font-size: 11px;
+    text-align: center;
+    color: #000;
+    margin-bottom: 8px;
+  }
+  .paper-grid-table th, .paper-grid-table td {
+    border: 1px solid #000;
+    padding: 3px 1px;
+    height: 22px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  /* 粗線分隔左側基本資訊區與右側 4 天區 */
+  .thick-right { border-right: 2px solid #000 !important; }
+  .thick-bottom { border-bottom: 2px solid #000 !important; }
+  .paper-grid-table th {
+    background: #fff;
+    font-weight: 800;
+  }
+  .paper-grid-table th.today-col-head {
+    background: #fef08a;
+  }
+  .paper-grid-table td.today-col-cell {
+    background: #fefce8;
+  }
+  .paper-grid-table td.alive-bold {
+    font-weight: 900;
+    font-size: 12px;
+  }
+  .paper-grid-table tr.sum-row td {
+    font-weight: 900;
+  }
+  .confirm-btn-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin-top: 6px;
+  }
+  .btn-line-share {
+    height: 44px;
+    border: none;
+    border-radius: 9px;
+    background: #06c755;
+    color: #fff;
+    font-size: 14px;
+    font-weight: 900;
+    cursor: pointer;
+  }
+
   .hidden { display: none !important; }
   .toast {
-    position: fixed;
-    top: 52px;
-    left: 50%;
-    transform: translateX(-50%);
-    background: #0f172a;
-    color: #fff;
-    padding: 8px 16px;
-    border-radius: 999px;
-    font-size: 13px;
-    font-weight: 700;
-    z-index: 90;
-    display: none;
-    white-space: nowrap;
+    position: fixed; top: 52px; left: 50%; transform: translateX(-50%); background: #0f172a; color: #fff;
+    padding: 8px 16px; border-radius: 999px; font-size: 13px; font-weight: 700; z-index: 95; display: none; white-space: nowrap;
   }
 </style>
 </head>
@@ -418,6 +356,7 @@
   </div>
 </div>
 
+<!-- 分頁 1：員工現場輸入 -->
 <div id="tab-input">
   <div class="control-bar">
     <div class="row-flex">
@@ -428,6 +367,7 @@
 
     <div class="row-flex">
       <select id="staffSelect" style="flex:1;min-width:0;"></select>
+      <button type="button" id="btnViewPaperOnly" class="btn-new">📋 查看8天日報表</button>
     </div>
 
     <div id="newStaffBox" class="new-staff-bar">
@@ -446,10 +386,11 @@
 
   <div class="bottom-bar">
     <button type="button" id="btnRetrySync" class="retry-btn">重傳 (<span id="queueCount">0</span>)</button>
-    <button type="button" id="btnSaveDaily" class="submit-btn">儲存今日異動</button>
+    <button type="button" id="btnPreviewReport" class="submit-btn">📋 產生8天電子日報表確認並上傳</button>
   </div>
 </div>
 
+<!-- 分頁 2：員工育成率看板 -->
 <div id="tab-board" class="dash-wrap hidden">
   <div class="row-flex" style="margin-bottom:10px;">
     <select id="boardFarmSelect" class="farm-select" style="width:100%;"></select>
@@ -458,6 +399,34 @@
   <div id="empRankList"></div>
 </div>
 
+<!-- Modal 0：8天雙層紙本同款「豬隻欄位日報表」預覽 & 上傳 & 分享 LINE -->
+<div id="modalPaperReport" class="modal-backdrop">
+  <div class="modal-sheet">
+    <div class="modal-title">
+      <span>📋 豬隻欄位日報表（8天雙層格式確認）</span>
+      <button type="button" class="btn-sm btn-light" data-close-modal="modalPaperReport">✕ 返回修改</button>
+    </div>
+    <div style="font-size:12px;color:#475569;margin-bottom:6px;display:flex;justify-content:space-between;align-items:center;">
+      <span>👈 左右滑動可檢視完整 8 天紀錄（左邊兩區已自動帶入）</span>
+      <span id="blockRangeLabel" style="font-weight:800;color:#0f766e;"></span>
+    </div>
+
+    <div class="paper-scroll-box">
+      <div id="paperSheetContainer" class="paper-canvas"></div>
+    </div>
+
+    <div class="form-group" style="margin-bottom:6px;">
+      <input type="text" id="paperMemoInput" placeholder="當日異動 / 飼料 / 疫苗備註（選填，將寫入該日表格下方備註列）" oninput="refreshPaperMemo()">
+    </div>
+
+    <div class="confirm-btn-row">
+      <button type="button" id="btnConfirmUploadOnly" class="submit-btn" style="background:#0f766e;">☁️ 確認上傳儲存</button>
+      <button type="button" id="btnUploadAndShareLine" class="btn-line-share">📤 上傳並分享到 LINE</button>
+    </div>
+  </div>
+</div>
+
+<!-- Modal 1：移棟 / 出售 -->
 <div id="modalMove" class="modal-backdrop">
   <div class="modal-sheet">
     <div class="modal-title">
@@ -468,6 +437,7 @@
   </div>
 </div>
 
+<!-- Modal 2：出清去向結算 -->
 <div id="modalClear" class="modal-backdrop">
   <div class="modal-sheet">
     <div class="modal-title">
@@ -478,32 +448,20 @@
   </div>
 </div>
 
+<!-- Modal 3：新入舍 -->
 <div id="modalNewBatch" class="modal-backdrop">
   <div class="modal-sheet">
     <div class="modal-title">
       <span>新入舍批次登錄</span>
       <button type="button" class="btn-sm btn-light" data-close-modal="modalNewBatch">✕</button>
     </div>
-    <div class="form-group">
-      <label>場別</label>
-      <select id="nbFarm"></select>
-    </div>
-    <div class="form-group">
-      <label>欄位名稱（例如：A、B、1、上春）</label>
-      <input type="text" id="nbPen" placeholder="輸入欄位">
-    </div>
-    <div class="form-group">
-      <label>來源 / 下高床標記（選填，例如：下蚶、裕良、易畜）</label>
-      <input type="text" id="nbUnderPen" placeholder="選填">
-    </div>
-    <div class="form-group">
-      <label>批次編號（進場月日，例如：1208）</label>
-      <input type="text" id="nbBatchCode" placeholder="例如：1208">
-    </div>
-    <div class="form-group">
-      <label>入舍頭數</label>
-      <input type="number" id="nbHead" min="1" placeholder="輸入頭數">
-    </div>
+    <div class="form-group"><label>場別</label><select id="nbFarm"></select></div>
+    <div class="form-group"><label>欄位（例如：A、B、1、上春、100）</label><input type="text" id="nbPen" placeholder="輸入欄位"></div>
+    <div class="form-group"><label>V 值（選填，例如：20、45）</label><input type="text" id="nbVVal" placeholder="選填"></div>
+    <div class="form-group"><label>下高床V / 來源（選填，例如：下、裕、易、鄉）</label><input type="text" id="nbUnderPen" placeholder="選填"></div>
+    <div class="form-group"><label>批次（進場月日，例如：1208）</label><input type="text" id="nbBatchCode" placeholder="例如：1208"></div>
+    <div class="form-group"><label>均重 kg（選填，例如：6.8）</label><input type="number" step="0.01" id="nbAvgWt" placeholder="選填"></div>
+    <div class="form-group"><label>頭數（期初入舍頭數）</label><input type="number" id="nbHead" min="1" placeholder="輸入頭數"></div>
     <button type="button" id="btnConfirmNewBatch" class="submit-btn" style="width:100%;">確認建立</button>
   </div>
 </div>
@@ -511,19 +469,22 @@
 <div id="toast" class="toast"></div>
 
 <script>
-const FARM_LIST = ["文政", "萬福", "聖賢", "家洪", "後庄保育", "後庄肉豬", "秉豐", "下蚶"];
-const DEFAULT_FARM_STATS = {"文政": {"m_wk": 0.2, "s_wk": 0.627, "y_wk": 1.14, "r_wk": 2.08, "m_day": 0.033, "s_day": 0.168, "y_day": 0.28, "r_day": 0.54}, "萬福": {"m_wk": 0.365, "s_wk": 0.228, "y_wk": 0.71, "r_wk": 1.05, "m_day": 0.055, "s_day": 0.085, "y_day": 0.18, "r_day": 0.31}, "聖賢": {"m_wk": 0.206, "s_wk": 0.229, "y_wk": 0.55, "r_wk": 0.89, "m_day": 0.032, "s_day": 0.068, "y_day": 0.13, "r_day": 0.23}, "家洪": {"m_wk": 0.564, "s_wk": 0.454, "y_wk": 1.24, "r_wk": 1.93, "m_day": 0.097, "s_day": 0.152, "y_day": 0.32, "r_day": 0.55}, "後庄保育": {"m_wk": 0.88, "s_wk": 1.608, "y_wk": 3.29, "r_wk": 5.7, "m_day": 0.151, "s_day": 0.35, "y_day": 0.68, "r_day": 1.2}, "後庄肉豬": {"m_wk": 0.748, "s_wk": 2.178, "y_wk": 4.01, "r_wk": 7.28, "m_day": 0.128, "s_day": 0.92, "y_day": 1.51, "r_day": 2.89}, "秉豐": {"m_wk": 1.101, "s_wk": 1.495, "y_wk": 3.34, "r_wk": 5.59, "m_day": 0.186, "s_day": 0.325, "y_day": 0.67, "r_day": 1.16}, "下蚶": {"m_wk": 0.65, "s_wk": 1.004, "y_wk": 2.16, "r_wk": 3.66, "m_day": 0.106, "s_day": 0.284, "y_day": 0.53, "r_day": 0.96}};
-const INITIAL_BATCHES = [{"id": "文政__0716_133", "farm": "文政", "stage": "nursery", "pen": "A", "underPen": "", "batchCode": "0716", "initHead": 133, "extraIn": 0, "outHead": 28, "sellHead": 0, "dead": 2, "treat": 0, "isolate": 0, "lastAlive": 103, "wkDeadBase": 0, "weekly": {"1": 2, "2": 0, "3": 0, "4": 0, "5": 0}, "status": "active"}, {"id": "文政_易畜_0723_142", "farm": "文政", "stage": "nursery", "pen": "A", "underPen": "易畜", "batchCode": "0723", "initHead": 142, "extraIn": 0, "outHead": 31, "sellHead": 0, "dead": 4, "treat": 0, "isolate": 0, "lastAlive": 107, "wkDeadBase": 0, "weekly": {"1": 4, "2": 0, "3": 0, "4": 0, "5": 0}, "status": "active"}, {"id": "文政_鄉福_0827_340", "farm": "文政", "stage": "nursery", "pen": "B", "underPen": "鄉福", "batchCode": "0827", "initHead": 340, "extraIn": 0, "outHead": 1, "sellHead": 0, "dead": 1, "treat": 0, "isolate": 0, "lastAlive": 338, "wkDeadBase": 0, "weekly": {"1": 1, "2": 0, "3": 0, "4": 0, "5": 0}, "status": "active"}, {"id": "文政__0827_220", "farm": "文政", "stage": "nursery", "pen": "C", "underPen": "", "batchCode": "0827", "initHead": 220, "extraIn": 0, "outHead": 1, "sellHead": 0, "dead": 0, "treat": 0, "isolate": 0, "lastAlive": 219, "wkDeadBase": 0, "weekly": {"1": 0, "2": 0, "3": 0, "4": 0, "5": 0}, "status": "active"}, {"id": "文政__0806_253", "farm": "文政", "stage": "nursery", "pen": "D", "underPen": "", "batchCode": "0806", "initHead": 253, "extraIn": 0, "outHead": 4, "sellHead": 0, "dead": 1, "treat": 0, "isolate": 0, "lastAlive": 248, "wkDeadBase": 0, "weekly": {"1": 1, "2": 0, "3": 0, "4": 0, "5": 0}, "status": "active"}, {"id": "萬福__0910_548", "farm": "萬福", "stage": "nursery", "pen": "上春", "underPen": "", "batchCode": "0910", "initHead": 548, "extraIn": 0, "outHead": 293, "sellHead": 235, "dead": 20, "treat": 0, "isolate": 0, "lastAlive": 0, "wkDeadBase": 1, "weekly": {"1": 3, "2": 1, "3": 2, "4": 2, "5": 1, "6": 1, "7": 5, "8": 2, "9": 2, "10": 1}, "status": "cleared"}, {"id": "聖賢__0820_654", "farm": "聖賢", "stage": "nursery", "pen": "上春", "underPen": "", "batchCode": "0820", "initHead": 654, "extraIn": 0, "outHead": 641, "sellHead": 0, "dead": 11, "treat": 0, "isolate": 0, "lastAlive": 0, "wkDeadBase": 1, "weekly": {"1": 0, "2": 4, "3": 0, "4": 2, "5": 0, "6": 1, "7": 3, "8": 1}, "status": "cleared"}, {"id": "聖賢__1112_690", "farm": "聖賢", "stage": "nursery", "pen": "上春", "underPen": "", "batchCode": "1112", "initHead": 690, "extraIn": 0, "outHead": 0, "sellHead": 0, "dead": 4, "treat": 0, "isolate": 0, "lastAlive": 686, "wkDeadBase": 1, "weekly": {"1": 1, "2": 2, "3": 1}, "status": "active"}, {"id": "家洪_上春_0730_668", "farm": "家洪", "stage": "nursery", "pen": "全場", "underPen": "上春", "batchCode": "0730", "initHead": 668, "extraIn": 0, "outHead": 0, "sellHead": 629, "dead": 29, "treat": 49, "isolate": 14, "lastAlive": 0, "wkDeadBase": 3, "weekly": {"1": 7, "2": 6, "3": 4, "4": 2, "5": 5, "6": 2, "7": 3}, "status": "cleared"}, {"id": "家洪_易畜_0730_185", "farm": "家洪", "stage": "nursery", "pen": "全場", "underPen": "易畜", "batchCode": "0730", "initHead": 185, "extraIn": 0, "outHead": 0, "sellHead": 174, "dead": 2, "treat": 23, "isolate": 3, "lastAlive": 0, "wkDeadBase": 0, "weekly": {"1": 1, "2": 1, "3": 0, "4": 0, "5": 0}, "status": "cleared"}, {"id": "家洪__1022_718", "farm": "家洪", "stage": "nursery", "pen": "全場", "underPen": "", "batchCode": "1022", "initHead": 718, "extraIn": 0, "outHead": 0, "sellHead": 0, "dead": 42, "treat": 1562, "isolate": 46, "lastAlive": 676, "wkDeadBase": 3, "weekly": {"1": 5, "2": 8, "3": 8, "4": 9, "5": 9, "6": 3}, "status": "active"}, {"id": "後庄保育__0709_796", "farm": "後庄保育", "stage": "nursery", "pen": "上春", "underPen": "", "batchCode": "0709", "initHead": 796, "extraIn": 0, "outHead": 0, "sellHead": 622, "dead": 67, "treat": 0, "isolate": 0, "lastAlive": 0, "wkDeadBase": 1, "weekly": {"1": 54, "2": 7, "3": 5, "4": 1}, "status": "cleared"}, {"id": "後庄保育__0702_60", "farm": "後庄保育", "stage": "nursery", "pen": "易畜", "underPen": "", "batchCode": "0702", "initHead": 60, "extraIn": 0, "outHead": 0, "sellHead": 48, "dead": 2, "treat": 0, "isolate": 0, "lastAlive": 0, "wkDeadBase": 0, "weekly": {"1": 1, "2": 1, "3": 0}, "status": "cleared"}, {"id": "後庄保育__1001_685", "farm": "後庄保育", "stage": "nursery", "pen": "上春", "underPen": "", "batchCode": "1001", "initHead": 685, "extraIn": 0, "outHead": 0, "sellHead": 0, "dead": 22, "treat": 0, "isolate": 0, "lastAlive": 663, "wkDeadBase": 1, "weekly": {"1": 2, "2": 4, "3": 4, "4": 6, "5": 3, "6": 1, "7": 1, "8": 0, "9": 1}, "status": "active"}, {"id": "後庄肉豬__0305_341", "farm": "後庄肉豬", "stage": "finisher", "pen": "聖賢", "underPen": "", "batchCode": "0305", "initHead": 341, "extraIn": 0, "outHead": 0, "sellHead": 225, "dead": 34, "treat": 0, "isolate": 0, "lastAlive": 0, "wkDeadBase": 0, "weekly": {"1": 33, "2": 1, "3": 0}, "status": "cleared"}, {"id": "後庄肉豬__0319_510", "farm": "後庄肉豬", "stage": "finisher", "pen": "下蚶", "underPen": "", "batchCode": "0319", "initHead": 510, "extraIn": 0, "outHead": 0, "sellHead": 533, "dead": 6, "treat": 0, "isolate": 0, "lastAlive": 54, "wkDeadBase": 0, "weekly": {"1": 1, "2": 1, "3": 2, "4": 2, "5": 0}, "status": "active"}, {"id": "後庄肉豬__0820_630", "farm": "後庄肉豬", "stage": "finisher", "pen": "聖賢", "underPen": "", "batchCode": "0820", "initHead": 630, "extraIn": 0, "outHead": 0, "sellHead": 0, "dead": 10, "treat": 0, "isolate": 0, "lastAlive": 620, "wkDeadBase": 1, "weekly": {"1": 0, "2": 4, "3": 5, "4": 0, "5": 0, "6": 1}, "status": "active"}, {"id": "後庄肉豬__0910_270", "farm": "後庄肉豬", "stage": "finisher", "pen": "萬福", "underPen": "", "batchCode": "0910", "initHead": 270, "extraIn": 0, "outHead": 0, "sellHead": 0, "dead": 4, "treat": 0, "isolate": 0, "lastAlive": 266, "wkDeadBase": 1, "weekly": {"1": 2, "2": 0, "3": 1, "4": 1}, "status": "active"}, {"id": "秉豐__0625_219", "farm": "秉豐", "stage": "nursery", "pen": "C", "underPen": "", "batchCode": "0625", "initHead": 219, "extraIn": 0, "outHead": 0, "sellHead": 59, "dead": 0, "treat": 0, "isolate": 0, "lastAlive": 0, "wkDeadBase": 0, "weekly": {"1": 0}, "status": "cleared"}, {"id": "秉豐__0917_354", "farm": "秉豐", "stage": "nursery", "pen": "C", "underPen": "", "batchCode": "0917", "initHead": 354, "extraIn": 0, "outHead": 0, "sellHead": 160, "dead": 38, "treat": 0, "isolate": 0, "lastAlive": 156, "wkDeadBase": 2, "weekly": {"1": 0, "2": 10, "3": 12, "4": 3, "5": 2, "6": 1, "7": 0, "8": 1, "9": 3, "10": 4, "11": 2}, "status": "active"}, {"id": "秉豐__0806_323", "farm": "秉豐", "stage": "nursery", "pen": "B", "underPen": "", "batchCode": "0806", "initHead": 323, "extraIn": 0, "outHead": 0, "sellHead": 287, "dead": 18, "treat": 0, "isolate": 0, "lastAlive": 0, "wkDeadBase": 2, "weekly": {"1": 6, "2": 1, "3": 3, "4": 1, "5": 1, "6": 4, "7": 2}, "status": "cleared"}, {"id": "秉豐__0827_435", "farm": "秉豐", "stage": "nursery", "pen": "A", "underPen": "", "batchCode": "0827", "initHead": 435, "extraIn": 0, "outHead": 0, "sellHead": 410, "dead": 25, "treat": 0, "isolate": 0, "lastAlive": 0, "wkDeadBase": 0, "weekly": {"1": 0, "2": 1, "3": 7, "4": 0, "5": 1, "6": 4, "7": 5, "8": 4, "9": 2, "10": 1, "11": 0}, "status": "cleared"}, {"id": "秉豐__1029_353", "farm": "秉豐", "stage": "nursery", "pen": "B", "underPen": "", "batchCode": "1029", "initHead": 353, "extraIn": 0, "outHead": 0, "sellHead": 0, "dead": 65, "treat": 0, "isolate": 0, "lastAlive": 288, "wkDeadBase": 5, "weekly": {"1": 6, "2": 15, "3": 25, "4": 14, "5": 5}, "status": "active"}, {"id": "秉豐__1119_214", "farm": "秉豐", "stage": "nursery", "pen": "A", "underPen": "", "batchCode": "1119", "initHead": 214, "extraIn": 0, "outHead": 0, "sellHead": 0, "dead": 10, "treat": 0, "isolate": 0, "lastAlive": 204, "wkDeadBase": 6, "weekly": {"1": 4, "2": 6}, "status": "active"}, {"id": "下蚶_下蚶_0813_377", "farm": "下蚶", "stage": "nursery", "pen": "5", "underPen": "下蚶", "batchCode": "0813", "initHead": 377, "extraIn": 0, "outHead": 0, "sellHead": 352, "dead": 20, "treat": 0, "isolate": 0, "lastAlive": 0, "wkDeadBase": 4, "weekly": {"1": 2, "2": 0, "3": 1, "4": 11, "5": 2, "6": 0, "7": 0, "8": 0, "9": 4}, "status": "cleared"}, {"id": "下蚶_裕良_0813_300", "farm": "下蚶", "stage": "nursery", "pen": "6", "underPen": "裕良", "batchCode": "0813", "initHead": 300, "extraIn": 287, "outHead": 287, "sellHead": 256, "dead": 38, "treat": 0, "isolate": 0, "lastAlive": 0, "wkDeadBase": 1, "weekly": {"1": 4, "2": 3, "3": 5, "4": 20, "5": 3, "6": 0, "7": 2, "8": 1}, "status": "cleared"}, {"id": "下蚶_下蚶_0903_318", "farm": "下蚶", "stage": "nursery", "pen": "8", "underPen": "下蚶", "batchCode": "0903", "initHead": 318, "extraIn": 0, "outHead": 0, "sellHead": 293, "dead": 24, "treat": 0, "isolate": 0, "lastAlive": 0, "wkDeadBase": 0, "weekly": {"1": 0, "2": 2, "3": 5, "4": 2, "5": 1, "6": 0, "7": 0, "8": 1, "9": 5, "10": 3, "11": 5, "12": 0}, "status": "cleared"}, {"id": "下蚶_裕良_0903_346", "farm": "下蚶", "stage": "nursery", "pen": "7", "underPen": "裕良", "batchCode": "0903", "initHead": 346, "extraIn": 0, "outHead": 0, "sellHead": 288, "dead": 58, "treat": 0, "isolate": 0, "lastAlive": 0, "wkDeadBase": 0, "weekly": {"1": 0, "2": 4, "3": 4, "4": 3, "5": 5, "6": 2, "7": 2, "8": 27, "9": 11, "10": 0}, "status": "cleared"}, {"id": "下蚶_下蚶_0702_363", "farm": "下蚶", "stage": "nursery", "pen": "5", "underPen": "下蚶", "batchCode": "0702", "initHead": 363, "extraIn": 0, "outHead": 0, "sellHead": 350, "dead": 2, "treat": 0, "isolate": 0, "lastAlive": 0, "wkDeadBase": 0, "weekly": {"1": 2, "2": 0, "3": 0}, "status": "cleared"}, {"id": "下蚶_裕良_0702_319", "farm": "下蚶", "stage": "nursery", "pen": "6", "underPen": "裕良", "batchCode": "0702", "initHead": 319, "extraIn": 0, "outHead": 0, "sellHead": 279, "dead": 0, "treat": 0, "isolate": 0, "lastAlive": 0, "wkDeadBase": 0, "weekly": {"1": 0}, "status": "cleared"}, {"id": "下蚶_裕良_0723_359", "farm": "下蚶", "stage": "nursery", "pen": "7", "underPen": "裕良", "batchCode": "0723", "initHead": 359, "extraIn": 22, "outHead": 0, "sellHead": 368, "dead": 10, "treat": 0, "isolate": 0, "lastAlive": 0, "wkDeadBase": 1, "weekly": {"1": 0, "2": 1, "3": 2, "4": 1, "5": 5, "6": 1}, "status": "cleared"}, {"id": "下蚶_下蚶_0723_385", "farm": "下蚶", "stage": "nursery", "pen": "8", "underPen": "下蚶", "batchCode": "0723", "initHead": 385, "extraIn": 0, "outHead": 22, "sellHead": 350, "dead": 6, "treat": 0, "isolate": 0, "lastAlive": 0, "wkDeadBase": 0, "weekly": {"1": 1, "2": 1, "3": 4, "4": 0}, "status": "cleared"}, {"id": "下蚶_下蚶_0924_350", "farm": "下蚶", "stage": "nursery", "pen": "1", "underPen": "下蚶", "batchCode": "0924", "initHead": 350, "extraIn": 0, "outHead": 0, "sellHead": 338, "dead": 4, "treat": 0, "isolate": 0, "lastAlive": 0, "wkDeadBase": 0, "weekly": {"1": 0, "2": 0, "3": 0, "4": 0, "5": 0, "6": 1, "7": 0, "8": 3, "9": 0}, "status": "cleared"}, {"id": "下蚶_裕良_0924_251", "farm": "下蚶", "stage": "nursery", "pen": "6", "underPen": "裕良", "batchCode": "0924", "initHead": 251, "extraIn": 0, "outHead": 0, "sellHead": 231, "dead": 20, "treat": 0, "isolate": 0, "lastAlive": 0, "wkDeadBase": 0, "weekly": {"1": 3, "2": 4, "3": 3, "4": 1, "5": 3, "6": 3, "7": 3, "8": 0, "9": 0}, "status": "cleared"}, {"id": "下蚶_下蚶_1015_332", "farm": "下蚶", "stage": "nursery", "pen": "3", "underPen": "下蚶", "batchCode": "1015", "initHead": 332, "extraIn": 0, "outHead": 0, "sellHead": 0, "dead": 10, "treat": 0, "isolate": 0, "lastAlive": 322, "wkDeadBase": 5, "weekly": {"1": 0, "2": 1, "3": 0, "4": 3, "5": 0, "6": 1, "7": 5}, "status": "active"}, {"id": "下蚶_裕良_1015_326", "farm": "下蚶", "stage": "nursery", "pen": "4", "underPen": "裕良", "batchCode": "1015", "initHead": 326, "extraIn": 0, "outHead": 0, "sellHead": 0, "dead": 16, "treat": 0, "isolate": 0, "lastAlive": 310, "wkDeadBase": 7, "weekly": {"1": 1, "2": 1, "3": 0, "4": 4, "5": 1, "6": 2, "7": 7}, "status": "active"}, {"id": "下蚶_下蚶_1105_293", "farm": "下蚶", "stage": "nursery", "pen": "1", "underPen": "下蚶", "batchCode": "1105", "initHead": 293, "extraIn": 0, "outHead": 0, "sellHead": 0, "dead": 5, "treat": 0, "isolate": 0, "lastAlive": 288, "wkDeadBase": 1, "weekly": {"1": 0, "2": 2, "3": 2, "4": 1}, "status": "active"}, {"id": "下蚶_裕良_1105_255", "farm": "下蚶", "stage": "nursery", "pen": "2", "underPen": "裕良", "batchCode": "1105", "initHead": 255, "extraIn": 0, "outHead": 0, "sellHead": 0, "dead": 15, "treat": 0, "isolate": 0, "lastAlive": 240, "wkDeadBase": 1, "weekly": {"1": 6, "2": 2, "3": 6, "4": 1}, "status": "active"}, {"id": "下蚶_下蚶_1126_340", "farm": "下蚶", "stage": "nursery", "pen": "全場", "underPen": "下蚶", "batchCode": "1126", "initHead": 340, "extraIn": 0, "outHead": 0, "sellHead": 0, "dead": 1, "treat": 0, "isolate": 0, "lastAlive": 339, "wkDeadBase": 1, "weekly": {"1": 1}, "status": "active"}, {"id": "下蚶_裕良_1126_270", "farm": "下蚶", "stage": "nursery", "pen": "全場", "underPen": "裕良", "batchCode": "1126", "initHead": 270, "extraIn": 0, "outHead": 0, "sellHead": 0, "dead": 0, "treat": 0, "isolate": 0, "lastAlive": 270, "wkDeadBase": 0, "weekly": {"1": 0}, "status": "active"}, {"id": "下蚶_易畜_1126_32", "farm": "下蚶", "stage": "nursery", "pen": "全場", "underPen": "易畜", "batchCode": "1126", "initHead": 32, "extraIn": 0, "outHead": 0, "sellHead": 0, "dead": 0, "treat": 0, "isolate": 0, "lastAlive": 32, "wkDeadBase": 0, "weekly": {"1": 0}, "status": "active"}];
+const FARM_LIST = ["文政", "萬福", "聖賢", "家洪", "寶田", "後庄保育", "後庄肉豬", "秋霞", "秉豐", "下蚶"];
+const DEFAULT_FARM_STATS = {"文政": {"m_wk": 0.2, "s_wk": 0.627, "y_wk": 1.14, "r_wk": 2.08, "m_day": 0.033, "s_day": 0.168, "y_day": 0.28, "r_day": 0.54}, "萬福": {"m_wk": 0.365, "s_wk": 0.228, "y_wk": 0.71, "r_wk": 1.05, "m_day": 0.055, "s_day": 0.085, "y_day": 0.18, "r_day": 0.31}, "聖賢": {"m_wk": 0.206, "s_wk": 0.229, "y_wk": 0.55, "r_wk": 0.89, "m_day": 0.032, "s_day": 0.068, "y_day": 0.13, "r_day": 0.23}, "家洪": {"m_wk": 0.564, "s_wk": 0.454, "y_wk": 1.24, "r_wk": 1.93, "m_day": 0.097, "s_day": 0.152, "y_day": 0.32, "r_day": 0.55}, "後庄保育": {"m_wk": 0.88, "s_wk": 1.608, "y_wk": 3.29, "r_wk": 5.7, "m_day": 0.151, "s_day": 0.35, "y_day": 0.68, "r_day": 1.2}, "後庄肉豬": {"m_wk": 0.748, "s_wk": 2.178, "y_wk": 4.01, "r_wk": 7.28, "m_day": 0.128, "s_day": 0.92, "y_day": 1.51, "r_day": 2.89}, "秉豐": {"m_wk": 1.101, "s_wk": 1.495, "y_wk": 3.34, "r_wk": 5.59, "m_day": 0.186, "s_day": 0.325, "y_day": 0.67, "r_day": 1.16}, "下蚶": {"m_wk": 0.65, "s_wk": 1.004, "y_wk": 2.16, "r_wk": 3.66, "m_day": 0.106, "s_day": 0.284, "y_day": 0.53, "r_day": 0.96}, "寶田": {"m_wk": 0.45, "s_wk": 0.5, "y_wk": 1.2, "r_wk": 1.95, "m_day": 0.07, "s_day": 0.15, "y_day": 0.3, "r_day": 0.52}, "秋霞": {"m_wk": 0.6, "s_wk": 1.2, "y_wk": 2.4, "r_wk": 4.2, "m_day": 0.1, "s_day": 0.3, "y_day": 0.55, "r_day": 1.0}};
+const INITIAL_BATCHES = [{"id": "家洪_100__1022_718", "farm": "家洪", "stage": "nursery", "pen": "100", "vVal": "100", "underPen": "", "batchCode": "1022", "avgWt": 6.43, "initHead": 718, "extraIn": 0, "outHead": 0, "sellHead": 0, "dead": 45, "euth": 0, "lost": 0, "treat": 0, "isolate": 0, "wkDeadBase": 3, "weekly": {"1": 5, "2": 8, "3": 8, "4": 9, "5": 9, "6": 3, "7": 3}, "status": "active"}, {"id": "寶田_A_鄉_0917_231", "farm": "寶田", "stage": "nursery", "pen": "A", "vVal": "10", "underPen": "鄉", "batchCode": "0917", "avgWt": 7.75, "initHead": 231, "extraIn": 0, "outHead": 114, "sellHead": 0, "dead": 0, "euth": 0, "lost": 0, "treat": 0, "isolate": 0, "wkDeadBase": 0, "weekly": {"1": 0}, "status": "active"}, {"id": "寶田_C_鄉_1029_174", "farm": "寶田", "stage": "nursery", "pen": "C", "vVal": "8", "underPen": "鄉", "batchCode": "1029", "avgWt": 6.84, "initHead": 174, "extraIn": 0, "outHead": 0, "sellHead": 0, "dead": 0, "euth": 0, "lost": 0, "treat": 0, "isolate": 0, "wkDeadBase": 0, "weekly": {"1": 0}, "status": "active"}, {"id": "下蚶_1_下_1105_293", "farm": "下蚶", "stage": "nursery", "pen": "1", "vVal": "15", "underPen": "下", "batchCode": "1105", "avgWt": 6.7, "initHead": 293, "extraIn": 0, "outHead": 0, "sellHead": 0, "dead": 5, "euth": 0, "lost": 0, "treat": 0, "isolate": 0, "wkDeadBase": 0, "weekly": {"1": 0, "2": 2, "3": 2, "4": 1, "5": 0}, "status": "active"}, {"id": "下蚶_2_裕_1105_255", "farm": "下蚶", "stage": "nursery", "pen": "2", "vVal": "25", "underPen": "裕", "batchCode": "1105", "avgWt": 6.63, "initHead": 255, "extraIn": 0, "outHead": 0, "sellHead": 0, "dead": 15, "euth": 0, "lost": 0, "treat": 0, "isolate": 0, "wkDeadBase": 0, "weekly": {"1": 6, "2": 2, "3": 6, "4": 1, "5": 0}, "status": "active"}, {"id": "下蚶_3_下_1126_340", "farm": "下蚶", "stage": "nursery", "pen": "3", "vVal": "25", "underPen": "下", "batchCode": "1126", "avgWt": 7.06, "initHead": 340, "extraIn": 0, "outHead": 0, "sellHead": 0, "dead": 3, "euth": 0, "lost": 0, "treat": 0, "isolate": 0, "wkDeadBase": 2, "weekly": {"1": 1, "2": 2}, "status": "active"}, {"id": "下蚶_4_裕_1126_270", "farm": "下蚶", "stage": "nursery", "pen": "4", "vVal": "25", "underPen": "裕", "batchCode": "1126", "avgWt": 7.04, "initHead": 270, "extraIn": 0, "outHead": 0, "sellHead": 0, "dead": 2, "euth": 0, "lost": 0, "treat": 0, "isolate": 0, "wkDeadBase": 2, "weekly": {"1": 0, "2": 2}, "status": "active"}, {"id": "下蚶_4_易_1126_32", "farm": "下蚶", "stage": "nursery", "pen": "4", "vVal": "0", "underPen": "易", "batchCode": "1126", "avgWt": 9.06, "initHead": 32, "extraIn": 0, "outHead": 0, "sellHead": 0, "dead": 0, "euth": 0, "lost": 0, "treat": 0, "isolate": 0, "wkDeadBase": 0, "weekly": {"1": 0, "2": 0}, "status": "active"}, {"id": "下蚶_7_下_1015_332", "farm": "下蚶", "stage": "nursery", "pen": "7", "vVal": "25", "underPen": "下", "batchCode": "1015", "avgWt": 6.68, "initHead": 332, "extraIn": 0, "outHead": 0, "sellHead": 0, "dead": 17, "euth": 0, "lost": 0, "treat": 0, "isolate": 0, "wkDeadBase": 5, "weekly": {"1": 0, "2": 1, "3": 0, "4": 3, "5": 0, "6": 1, "7": 7, "8": 5}, "status": "active"}, {"id": "下蚶_8_裕_1015_326", "farm": "下蚶", "stage": "nursery", "pen": "8", "vVal": "18", "underPen": "裕", "batchCode": "1015", "avgWt": 7.18, "initHead": 326, "extraIn": 0, "outHead": 0, "sellHead": 0, "dead": 23, "euth": 0, "lost": 0, "treat": 0, "isolate": 0, "wkDeadBase": 7, "weekly": {"1": 1, "2": 1, "3": 0, "4": 4, "5": 1, "6": 2, "7": 7, "8": 7}, "status": "active"}, {"id": "秉豐_B__1029_353", "farm": "秉豐", "stage": "nursery", "pen": "B", "vVal": "50", "underPen": "", "batchCode": "1029", "avgWt": 6.36, "initHead": 353, "extraIn": 0, "outHead": 0, "sellHead": 0, "dead": 72, "euth": 0, "lost": 0, "treat": 0, "isolate": 0, "wkDeadBase": 7, "weekly": {"1": 6, "2": 15, "3": 25, "4": 14, "5": 5, "6": 7}, "status": "active"}, {"id": "秉豐_A__1119_214", "farm": "秉豐", "stage": "nursery", "pen": "A", "vVal": "20", "underPen": "", "batchCode": "1119", "avgWt": 6.73, "initHead": 214, "extraIn": 0, "outHead": 0, "sellHead": 0, "dead": 13, "euth": 0, "lost": 0, "treat": 0, "isolate": 0, "wkDeadBase": 3, "weekly": {"1": 4, "2": 6, "3": 3}, "status": "active"}, {"id": "秋霞_全場__0806_1225", "farm": "秋霞", "stage": "finisher", "pen": "全場", "vVal": "55", "underPen": "", "batchCode": "0806", "avgWt": 25.0, "initHead": 1225, "extraIn": 0, "outHead": 0, "sellHead": 0, "dead": 42, "euth": 0, "lost": 0, "treat": 0, "isolate": 0, "wkDeadBase": 4, "weekly": {"1": 38, "2": 4}, "status": "active"}, {"id": "文政_A__1008_254", "farm": "文政", "stage": "nursery", "pen": "A", "vVal": "20", "underPen": "", "batchCode": "1008", "avgWt": 7.1, "initHead": 254, "extraIn": 0, "outHead": 20, "sellHead": 37, "dead": 0, "euth": 0, "lost": 0, "treat": 0, "isolate": 0, "wkDeadBase": 0, "weekly": {"1": 0}, "status": "active"}, {"id": "文政_B_鄉_1119_240", "farm": "文政", "stage": "nursery", "pen": "B", "vVal": "10", "underPen": "鄉", "batchCode": "1119", "avgWt": 7.95, "initHead": 240, "extraIn": 0, "outHead": 0, "sellHead": 0, "dead": 2, "euth": 0, "lost": 0, "treat": 0, "isolate": 0, "wkDeadBase": 2, "weekly": {"1": 2}, "status": "active"}, {"id": "文政_C__1119_279", "farm": "文政", "stage": "nursery", "pen": "C", "vVal": "40", "underPen": "", "batchCode": "1119", "avgWt": 7.2, "initHead": 279, "extraIn": 0, "outHead": 17, "sellHead": 0, "dead": 13, "euth": 0, "lost": 0, "treat": 0, "isolate": 0, "wkDeadBase": 13, "weekly": {"1": 13}, "status": "active"}, {"id": "文政_D__1029_215", "farm": "文政", "stage": "nursery", "pen": "D", "vVal": "10", "underPen": "", "batchCode": "1029", "avgWt": 6.6, "initHead": 215, "extraIn": 0, "outHead": 21, "sellHead": 0, "dead": 24, "euth": 0, "lost": 0, "treat": 0, "isolate": 0, "wkDeadBase": 22, "weekly": {"1": 2, "2": 22}, "status": "active"}, {"id": "文政_地__0827_220", "farm": "文政", "stage": "nursery", "pen": "地", "vVal": "30", "underPen": "", "batchCode": "0827", "avgWt": 6.9, "initHead": 220, "extraIn": 0, "outHead": 195, "sellHead": 7, "dead": 2, "euth": 0, "lost": 0, "treat": 0, "isolate": 0, "wkDeadBase": 2, "weekly": {"1": 0, "2": 2}, "status": "active"}, {"id": "後庄保育_上春__1001_685", "farm": "後庄保育", "stage": "nursery", "pen": "上春", "vVal": "45", "underPen": "", "batchCode": "1001", "avgWt": 6.94, "initHead": 685, "extraIn": 0, "outHead": 222, "sellHead": 0, "dead": 26, "euth": 0, "lost": 0, "treat": 0, "isolate": 0, "wkDeadBase": 4, "weekly": {"1": 2, "2": 4, "3": 4, "4": 6, "5": 3, "6": 1, "7": 1, "8": 0, "9": 1, "10": 4}, "status": "active"}, {"id": "聖賢__1112_690", "farm": "聖賢", "stage": "nursery", "pen": "上春", "underPen": "", "batchCode": "1112", "initHead": 690, "extraIn": 0, "outHead": 0, "sellHead": 0, "dead": 4, "treat": 0, "isolate": 0, "lastAlive": 686, "wkDeadBase": 1, "weekly": {"1": 1, "2": 2, "3": 1}, "status": "active", "vVal": "", "avgWt": ""}, {"id": "後庄肉豬__0319_510", "farm": "後庄肉豬", "stage": "finisher", "pen": "下蚶", "underPen": "", "batchCode": "0319", "initHead": 510, "extraIn": 0, "outHead": 0, "sellHead": 533, "dead": 6, "treat": 0, "isolate": 0, "lastAlive": 54, "wkDeadBase": 0, "weekly": {"1": 1, "2": 1, "3": 2, "4": 2, "5": 0}, "status": "active", "vVal": "", "avgWt": ""}, {"id": "後庄肉豬__0820_630", "farm": "後庄肉豬", "stage": "finisher", "pen": "聖賢", "underPen": "", "batchCode": "0820", "initHead": 630, "extraIn": 0, "outHead": 0, "sellHead": 0, "dead": 10, "treat": 0, "isolate": 0, "lastAlive": 620, "wkDeadBase": 1, "weekly": {"1": 0, "2": 4, "3": 5, "4": 0, "5": 0, "6": 1}, "status": "active", "vVal": "", "avgWt": ""}, {"id": "後庄肉豬__0910_270", "farm": "後庄肉豬", "stage": "finisher", "pen": "萬福", "underPen": "", "batchCode": "0910", "initHead": 270, "extraIn": 0, "outHead": 0, "sellHead": 0, "dead": 4, "treat": 0, "isolate": 0, "lastAlive": 266, "wkDeadBase": 1, "weekly": {"1": 2, "2": 0, "3": 1, "4": 1}, "status": "active", "vVal": "", "avgWt": ""}];
+const INITIAL_DAY_HISTORY = {"家洪_2026-12-01": {"staff": "良", "memo": "", "rows": {"家洪_100__1022_718": {"in": 0, "out": 0, "sell": 0, "treat": 0, "iso": 0, "dead": 0, "alive": 676}}}, "家洪_2026-12-02": {"staff": "良", "memo": "APP疫苗 676頭", "rows": {"家洪_100__1022_718": {"in": 0, "out": 0, "sell": 0, "treat": 0, "iso": 0, "dead": 0, "alive": 676}}}, "家洪_2026-12-03": {"staff": "良", "memo": "", "rows": {"家洪_100__1022_718": {"in": 0, "out": 0, "sell": 0, "treat": 0, "iso": 3, "dead": 0, "alive": 676}}}, "家洪_2026-12-04": {"staff": "良", "memo": "", "rows": {"家洪_100__1022_718": {"in": 0, "out": 0, "sell": 0, "treat": 0, "iso": 1, "dead": 0, "alive": 676}}}, "家洪_2026-12-05": {"staff": "良", "memo": "", "rows": {"家洪_100__1022_718": {"in": 0, "out": 0, "sell": 0, "treat": 1, "iso": 0, "dead": 1, "alive": 675}}}, "家洪_2026-12-06": {"staff": "良", "memo": "", "rows": {"家洪_100__1022_718": {"in": 0, "out": 0, "sell": 0, "treat": 0, "iso": 0, "dead": 1, "alive": 674}}}, "家洪_2026-12-07": {"staff": "良", "memo": "", "rows": {"家洪_100__1022_718": {"in": 0, "out": 0, "sell": 0, "treat": 0, "iso": 0, "dead": 1, "alive": 673}}}};
 
 const STORAGE_KEYS = {
-  BATCHES: 'platform8_batches_v1',
-  STAFF: 'platform8_staff_v1',
-  DEFAULT_FARM: 'platform8_default_farm_v1',
-  LAST_STAFF: 'platform8_last_staff_v1',
-  LOGS: 'platform8_logs_v1',
-  QUEUE: 'platform8_sync_queue_v1',
-  GAS_URL: 'platform8_gas_url_v1',
-  STATS: 'platform8_farm_stats_v1'
+  BATCHES: 'platform10_batches_v2',
+  STAFF: 'platform10_staff_v2',
+  DEFAULT_FARM: 'platform10_default_farm_v2',
+  LAST_STAFF: 'platform10_last_staff_v2',
+  LOGS: 'platform10_logs_v2',
+  QUEUE: 'platform10_sync_queue_v2',
+  GAS_URL: 'platform10_gas_url_v2',
+  STATS: 'platform10_farm_stats_v2',
+  DAY_HISTORY: 'platform10_day_history_v2',
+  TODAY_MOVES: 'platform10_today_moves_v2'
 };
 
 let currentFarm = '';
@@ -531,6 +492,7 @@ let dailyDead = {};
 let dailyTreat = {};
 let dailyIso = {};
 let zeroConfirmed = {};
+let isPreviewCommitted = false;
 
 function loadJSON(key, fallback) {
   try {
@@ -543,9 +505,23 @@ function loadJSON(key, fallback) {
 function saveJSON(key, val) { localStorage.setItem(key, JSON.stringify(val)); }
 function getBatches() { return loadJSON(STORAGE_KEYS.BATCHES, INITIAL_BATCHES); }
 function setBatches(list) { saveJSON(STORAGE_KEYS.BATCHES, list); }
+function getDayHistory() { return loadJSON(STORAGE_KEYS.DAY_HISTORY, INITIAL_DAY_HISTORY); }
+function setDayHistory(obj) { saveJSON(STORAGE_KEYS.DAY_HISTORY, obj); }
 function getFarmStats(farm) {
   const all = loadJSON(STORAGE_KEYS.STATS, DEFAULT_FARM_STATS);
   return all[farm] || { m_wk: 0.5, s_wk: 0.5, y_wk: 1.25, r_wk: 2.0, m_day: 0.08, s_day: 0.15, y_day: 0.30, r_day: 0.53 };
+}
+
+function recordTodayMove(dateStr, batchId, field, delta) {
+  const map = loadJSON(STORAGE_KEYS.TODAY_MOVES, {});
+  const k = `${dateStr}_${batchId}`;
+  if (!map[k]) map[k] = { in: 0, out: 0, sell: 0 };
+  map[k][field] = (Number(map[k][field]) || 0) + Number(delta || 0);
+  saveJSON(STORAGE_KEYS.TODAY_MOVES, map);
+}
+function getTodayMove(dateStr, batchId) {
+  const map = loadJSON(STORAGE_KEYS.TODAY_MOVES, {});
+  return map[`${dateStr}_${batchId}`] || { in: 0, out: 0, sell: 0 };
 }
 
 function calcCurrentAlive(b) {
@@ -566,7 +542,7 @@ function showToast(msg) {
   el.textContent = msg;
   el.style.display = 'block';
   clearTimeout(window._t);
-  window._t = setTimeout(() => { el.style.display = 'none'; }, 2400);
+  window._t = setTimeout(() => { el.style.display = 'none'; }, 2500);
 }
 
 function initFarmDropdowns() {
@@ -704,6 +680,395 @@ function renderBatchCards() {
   document.getElementById('checkProgressText').textContent = `已確認 ${confirmedCount} / ${batches.length} 批`;
 }
 
+// ==========================================
+// 計算當日所屬的「8天一期」日期陣列（1~8, 9~16, 17~24, 25~31）
+// 並自動帶入左邊兩區（欄位/V/下高床V/批次/均重/頭數）＋ 8天每日紀錄
+// ==========================================
+function getEightDayBlockDates(dateStr) {
+  const parts = dateStr.split('-').map(Number);
+  const y = parts[0], m = parts[1], d = parts[2];
+  const blockIndex = Math.floor((d - 1) / 8); // 0: 1~8, 1: 9~16, 2: 17~24, 3: 25~32
+  const startDay = blockIndex * 8 + 1;
+  const daysInMonth = new Date(y, m, 0).getDate();
+  const list = [];
+  for (let i = 0; i < 8; i++) {
+    const dayNum = startDay + i;
+    if (dayNum <= daysInMonth) {
+      const mm = String(m).padStart(2, '0');
+      const dd = String(dayNum).padStart(2, '0');
+      list.push({
+        iso: `${y}-${mm}-${dd}`,
+        label: `${m}/${dayNum}`
+      });
+    } else {
+      list.push({ iso: null, label: '' });
+    }
+  }
+  return list;
+}
+
+function buildFourDayHalfTable(batches, fourDays, todayIsoDate, todayStaff, includePendingInputs, dayHistory, memoToday) {
+  // 表頭第一列：日期 | Day1 | Day2 | Day3 | Day4
+  let headRow1 = `<tr><th colspan="6" class="thick-right">日期</th>`;
+  fourDays.forEach(dObj => {
+    if (!dObj.iso) {
+      headRow1 += `<th colspan="7" class="thick-right"></th>`;
+    } else if (dObj.iso === todayIsoDate) {
+      headRow1 += `<th colspan="7" class="thick-right today-col-head">${dObj.label}（${todayStaff}）</th>`;
+    } else {
+      const rec = dayHistory[`${currentFarm}_${dObj.iso}`];
+      const stf = rec && rec.staff ? `（${rec.staff}）` : '';
+      headRow1 += `<th colspan="7" class="thick-right">${dObj.label}${stf}</th>`;
+    }
+  });
+  headRow1 += `</tr>`;
+
+  // 表頭第二列：欄位 | V | 下高床V | 批次 | 均重 | 頭數 | (移入 移出 出售 療 隔 D 合計) x 4
+  let headRow2 = `<tr>
+    <th style="width:36px;">欄位</th>
+    <th style="width:26px;">V</th>
+    <th style="width:38px;">下高床V</th>
+    <th style="width:38px;">批次</th>
+    <th style="width:34px;">均重</th>
+    <th style="width:38px;" class="thick-right">頭數</th>`;
+  fourDays.forEach(dObj => {
+    const isT = dObj.iso === todayIsoDate;
+    const hCls = isT ? 'today-col-head' : '';
+    headRow2 += `
+      <th class="${hCls}" style="width:24px;">移入</th>
+      <th class="${hCls}" style="width:24px;">移出</th>
+      <th class="${hCls}" style="width:24px;">出售</th>
+      <th class="${hCls}" style="width:22px;">療</th>
+      <th class="${hCls}" style="width:22px;">隔</th>
+      <th class="${hCls}" style="width:22px;">D</th>
+      <th class="${hCls} thick-right" style="width:34px;">合計</th>`;
+  });
+  headRow2 += `</tr>`;
+
+  // 各欄位資料列（自動帶入左邊基本資料區）
+  const minDataRows = Math.max(7, batches.length);
+  let bodyRows = '';
+  let initHeadSum = 0;
+  batches.forEach(b => { initHeadSum += (Number(b.initHead) || 0); });
+
+  for (let rIdx = 0; rIdx < minDataRows; rIdx++) {
+    const b = batches[rIdx];
+    if (b) {
+      bodyRows += `<tr>
+        <td><strong>${b.pen || ''}</strong></td>
+        <td>${b.vVal || ''}</td>
+        <td>${b.underPen || ''}</td>
+        <td>${b.batchCode || ''}</td>
+        <td>${b.avgWt || ''}</td>
+        <td class="thick-right">${b.initHead || ''}</td>`;
+
+      fourDays.forEach(dObj => {
+        if (!dObj.iso) {
+          bodyRows += `<td></td><td></td><td></td><td></td><td></td><td></td><td class="thick-right"></td>`;
+          return;
+        }
+        const isT = dObj.iso === todayIsoDate;
+        const cCls = isT ? 'today-col-cell' : '';
+
+        if (isT) {
+          const mv = getTodayMove(todayIsoDate, b.id);
+          const dVal = includePendingInputs ? Number(dailyDead[b.id] || 0) : 0;
+          const tVal = includePendingInputs ? Number(dailyTreat[b.id] || 0) : 0;
+          const iVal = includePendingInputs ? Number(dailyIso[b.id] || 0) : 0;
+          const aliveNow = Math.max(0, calcCurrentAlive(b) - dVal);
+          bodyRows += `
+            <td class="${cCls}">${mv.in || ''}</td>
+            <td class="${cCls}">${mv.out || ''}</td>
+            <td class="${cCls}">${mv.sell || ''}</td>
+            <td class="${cCls}">${tVal || ''}</td>
+            <td class="${cCls}">${iVal || ''}</td>
+            <td class="${cCls}" style="font-weight:800;">${dVal || ''}</td>
+            <td class="${cCls} thick-right alive-bold">${aliveNow}</td>`;
+        } else {
+          const rec = dayHistory[`${currentFarm}_${dObj.iso}`];
+          const rowRec = rec && rec.rows ? rec.rows[b.id] : null;
+          if (rowRec) {
+            bodyRows += `
+              <td>${rowRec.in || ''}</td>
+              <td>${rowRec.out || ''}</td>
+              <td>${rowRec.sell || ''}</td>
+              <td>${rowRec.treat || ''}</td>
+              <td>${rowRec.iso || ''}</td>
+              <td>${rowRec.dead || ''}</td>
+              <td class="thick-right alive-bold">${rowRec.alive !== undefined ? rowRec.alive : ''}</td>`;
+          } else {
+            bodyRows += `<td></td><td></td><td></td><td></td><td></td><td></td><td class="thick-right"></td>`;
+          }
+        }
+      });
+      bodyRows += `</tr>`;
+    } else {
+      // 空白格線列（同紙本預留空列，可填寫備註）
+      bodyRows += `<tr><td></td><td></td><td></td><td></td><td></td><td class="thick-right"></td>`;
+      fourDays.forEach(dObj => {
+        const isT = dObj.iso === todayIsoDate;
+        const cCls = isT ? 'today-col-cell' : '';
+        bodyRows += `<td class="${cCls}"></td><td class="${cCls}"></td><td class="${cCls}"></td><td class="${cCls}"></td><td class="${cCls}"></td><td class="${cCls}"></td><td class="${cCls} thick-right"></td>`;
+      });
+      bodyRows += `</tr>`;
+    }
+  }
+
+  // 「合計」列與「累計」列
+  let sumRow = `<tr class="sum-row"><td colspan="5">合計</td><td class="thick-right">${initHeadSum || ''}</td>`;
+  let cumRow = `<tr class="sum-row thick-bottom"><td colspan="6" class="thick-right">累計</td>`;
+
+  fourDays.forEach(dObj => {
+    if (!dObj.iso) {
+      sumRow += `<td></td><td></td><td></td><td></td><td></td><td></td><td class="thick-right"></td>`;
+      cumRow += `<td colspan="3"></td><td colspan="3"></td><td class="thick-right"></td>`;
+      return;
+    }
+    const isT = dObj.iso === todayIsoDate;
+    const cCls = isT ? 'today-col-cell' : '';
+
+    let sIn = 0, sOut = 0, sSell = 0, sTreat = 0, sIso = 0, sDead = 0, sAlive = 0;
+    let hasAnyData = false;
+
+    batches.forEach(b => {
+      if (isT) {
+        hasAnyData = true;
+        const mv = getTodayMove(todayIsoDate, b.id);
+        const dVal = includePendingInputs ? Number(dailyDead[b.id] || 0) : 0;
+        const tVal = includePendingInputs ? Number(dailyTreat[b.id] || 0) : 0;
+        const iVal = includePendingInputs ? Number(dailyIso[b.id] || 0) : 0;
+        sIn += mv.in; sOut += mv.out; sSell += mv.sell;
+        sTreat += tVal; sIso += iVal; sDead += dVal;
+        sAlive += Math.max(0, calcCurrentAlive(b) - dVal);
+      } else {
+        const rec = dayHistory[`${currentFarm}_${dObj.iso}`];
+        const rowRec = rec && rec.rows ? rec.rows[b.id] : null;
+        if (rowRec) {
+          hasAnyData = true;
+          sIn += Number(rowRec.in || 0);
+          sOut += Number(rowRec.out || 0);
+          sSell += Number(rowRec.sell || 0);
+          sTreat += Number(rowRec.treat || 0);
+          sIso += Number(rowRec.iso || 0);
+          sDead += Number(rowRec.dead || 0);
+          sAlive += Number(rowRec.alive || 0);
+        }
+      }
+    });
+
+    const totalCumOutSell = batches.reduce((acc, b) => acc + (Number(b.outHead)||0) + (Number(b.sellHead)||0), 0);
+    const totalCumDead = batches.reduce((acc, b) => acc + (Number(b.dead)||0) + (Number(b.euth)||0) + (isT && includePendingInputs ? Number(dailyDead[b.id]||0) : 0), 0);
+
+    if (hasAnyData) {
+      sumRow += `
+        <td class="${cCls}">${sIn || ''}</td>
+        <td class="${cCls}">${sOut || ''}</td>
+        <td class="${cCls}">${sSell || ''}</td>
+        <td class="${cCls}">${sTreat || ''}</td>
+        <td class="${cCls}">${sIso || ''}</td>
+        <td class="${cCls}">${sDead}</td>
+        <td class="${cCls} thick-right alive-bold">${sAlive}</td>`;
+      cumRow += `
+        <td colspan="3" class="${cCls}">${totalCumOutSell || ''}</td>
+        <td colspan="3" class="${cCls}">${totalCumDead}</td>
+        <td class="${cCls} thick-right alive-bold">${sAlive}</td>`;
+    } else {
+      sumRow += `<td></td><td></td><td></td><td></td><td></td><td></td><td class="thick-right"></td>`;
+      cumRow += `<td colspan="3"></td><td colspan="3"></td><td class="thick-right"></td>`;
+    }
+  });
+
+  sumRow += `</tr>`;
+  cumRow += `</tr>`;
+
+  // 備註列（對應每天下方的備註）
+  let memoRow = `<tr><td colspan="6" class="thick-right" style="font-weight:700;">備註</td>`;
+  fourDays.forEach(dObj => {
+    if (!dObj.iso) {
+      memoRow += `<td colspan="7" class="thick-right"></td>`;
+    } else if (dObj.iso === todayIsoDate) {
+      memoRow += `<td colspan="7" class="thick-right today-col-cell" id="todayPaperMemoCell" style="color:#b91c1c;font-weight:700;">${memoToday || ''}</td>`;
+    } else {
+      const rec = dayHistory[`${currentFarm}_${dObj.iso}`];
+      const mTxt = rec && rec.memo ? rec.memo : '';
+      memoRow += `<td colspan="7" class="thick-right" style="color:#b91c1c;font-weight:700;">${mTxt}</td>`;
+    }
+  });
+  memoRow += `</tr>`;
+
+  return `<table class="paper-grid-table"><thead>${headRow1}${headRow2}</thead><tbody>${bodyRows}${sumRow}${cumRow}${memoRow}</tbody></table>`;
+}
+
+function openPaperReportModal(includePendingInputs) {
+  const staff = document.getElementById('staffSelect').value;
+  if (!staff || staff === '__ADD_NEW__') {
+    showToast('請先新增並選擇填報人員！');
+    return;
+  }
+  isPreviewCommitted = !includePendingInputs;
+  const reportDate = document.getElementById('reportDate').value;
+  const batches = getBatches().filter(b => b.farm === currentFarm && b.status === 'active');
+  const dayHistory = getDayHistory();
+  const eightDays = getEightDayBlockDates(reportDate);
+  const top4Days = eightDays.slice(0, 4);
+  const bot4Days = eightDays.slice(4, 8);
+  const memoToday = document.getElementById('paperMemoInput')?.value.trim() || '';
+
+  const validLabels = eightDays.filter(x => x.label).map(x => x.label);
+  document.getElementById('blockRangeLabel').textContent = validLabels.length > 0
+    ? `本張涵蓋：${validLabels[0]} ～ ${validLabels[validLabels.length - 1]}（共8天）`
+    : '';
+
+  const topTableHtml = buildFourDayHalfTable(batches, top4Days, reportDate, staff, includePendingInputs, dayHistory, memoToday);
+  const botTableHtml = buildFourDayHalfTable(batches, bot4Days, reportDate, staff, includePendingInputs, dayHistory, memoToday);
+
+  document.getElementById('paperSheetContainer').innerHTML = `
+    <div class="paper-top-title">
+      <span class="paper-farm-big">${currentFarm}</span>
+      <span class="paper-sub-info">豬隻欄位日報表（8天雙層版）｜ 當日填報：${reportDate}（${staff}）</span>
+    </div>
+    ${topTableHtml}
+    ${botTableHtml}
+  `;
+
+  document.getElementById('modalPaperReport').classList.add('open');
+
+  // 自動捲動到當天所在的欄位位置，方便員工第一眼對焦
+  setTimeout(() => {
+    const scrollBox = document.querySelector('.paper-scroll-box');
+    const todayCell = document.querySelector('.today-col-head');
+    if (scrollBox && todayCell) {
+      scrollBox.scrollLeft = Math.max(0, todayCell.offsetLeft - 180);
+    }
+  }, 60);
+}
+
+window.refreshPaperMemo = function() {
+  const cell = document.getElementById('todayPaperMemoCell');
+  const val = document.getElementById('paperMemoInput')?.value.trim() || '';
+  if (cell) cell.textContent = val;
+};
+
+function commitDailyData(shareToLineAfter) {
+  const staff = document.getElementById('staffSelect').value;
+  if (!staff || staff === '__ADD_NEW__') { showToast('請先新增填報人'); return; }
+  const reportDate = document.getElementById('reportDate').value;
+  const dateShort = reportDate.slice(5).replace('-', '/');
+  const memoText = document.getElementById('paperMemoInput')?.value.trim() || '';
+  const batches = getBatches();
+  const st = getFarmStats(currentFarm);
+  const dayHistory = getDayHistory();
+
+  const histKey = `${currentFarm}_${reportDate}`;
+  if (!dayHistory[histKey]) dayHistory[histKey] = { staff, memo: memoText, rows: {} };
+  dayHistory[histKey].staff = staff;
+  if (memoText) dayHistory[histKey].memo = memoText;
+
+  let updatedCount = 0;
+  let lineLines = [];
+  let totalDeadToday = 0;
+  let totalAliveNow = 0;
+
+  batches.forEach(b => {
+    if (b.farm !== currentFarm || b.status !== 'active') return;
+    const d = isPreviewCommitted ? 0 : Number(dailyDead[b.id] || 0);
+    const tr = isPreviewCommitted ? 0 : Number(dailyTreat[b.id] || 0);
+    const iso = isPreviewCommitted ? 0 : Number(dailyIso[b.id] || 0);
+    const isZero = !!zeroConfirmed[b.id];
+
+    if (!isPreviewCommitted && (d > 0 || tr > 0 || iso > 0 || isZero)) {
+      b.dead = (Number(b.dead) || 0) + d;
+      b.treat = (Number(b.treat) || 0) + tr;
+      b.isolate = (Number(b.isolate) || 0) + iso;
+      b.wkDeadBase = (Number(b.wkDeadBase) || 0) + d;
+
+      if (!b.weekly) b.weekly = {};
+      const wkKeys = Object.keys(b.weekly).map(Number).filter(n => !isNaN(n));
+      const curWk = wkKeys.length > 0 ? Math.max(...wkKeys) : 1;
+      b.weekly[String(curWk)] = (Number(b.weekly[String(curWk)]) || 0) + d;
+
+      const denom = (Number(b.initHead) || 0) + (Number(b.extraIn) || 0);
+      const wkPct = denom > 0 ? ((b.wkDeadBase / denom) * 100) : 0;
+      const dayPct = denom > 0 ? ((d / denom) * 100) : 0;
+      const alertLevel = ((wkPct > st.r_wk && b.wkDeadBase > 0) || (dayPct > st.r_day && d > 0))
+        ? '紅燈(>3σ)'
+        : (((wkPct > st.y_wk && b.wkDeadBase > 0) || (dayPct > st.y_day && d > 0)) ? '黃燈(>1.5σ)' : '正常');
+
+      enqueueEvent({
+        ts: new Date().toISOString(), date: reportDate, staff, farm: b.farm,
+        batchTitle: formatBatchTitle(b), type: '日常紀錄',
+        deltaDead: d, deltaTreat: tr, deltaIso: iso, moveCount: 0,
+        targetDesc: memoText,
+        wkTotalDead: b.wkDeadBase, wkRatePct: wkPct.toFixed(2) + '%',
+        alertLevel, remainAlive: calcCurrentAlive(b),
+        survRate: calcSurvivalRate(b).toFixed(2) + '%'
+      });
+
+      dailyDead[b.id] = 0;
+      dailyTreat[b.id] = 0;
+      dailyIso[b.id] = 0;
+      zeroConfirmed[b.id] = false;
+      updatedCount++;
+    }
+
+    const mv = getTodayMove(reportDate, b.id);
+    const curAlive = calcCurrentAlive(b);
+    const prevRow = dayHistory[histKey].rows[b.id] || { in: 0, out: 0, sell: 0, treat: 0, iso: 0, dead: 0 };
+    dayHistory[histKey].rows[b.id] = {
+      in: mv.in,
+      out: mv.out,
+      sell: mv.sell,
+      treat: (Number(prevRow.treat) || 0) + tr,
+      iso: (Number(prevRow.iso) || 0) + iso,
+      dead: (Number(prevRow.dead) || 0) + d,
+      alive: curAlive
+    };
+
+    totalDeadToday += dayHistory[histKey].rows[b.id].dead;
+    totalAliveNow += curAlive;
+
+    let detailParts = [];
+    if (mv.in > 0) detailParts.push(`移入${mv.in}`);
+    if (mv.out > 0) detailParts.push(`移出${mv.out}`);
+    if (mv.sell > 0) detailParts.push(`出售${mv.sell}`);
+    const showT = dayHistory[histKey].rows[b.id].treat;
+    const showI = dayHistory[histKey].rows[b.id].iso;
+    const showD = dayHistory[histKey].rows[b.id].dead;
+    if (showT > 0) detailParts.push(`療${showT}`);
+    if (showI > 0) detailParts.push(`隔${showI}`);
+    detailParts.push(`D:${showD}`);
+    lineLines.push(`• ${b.pen}欄(${b.batchCode}批)：${detailParts.join('/')} → 合計 ${curAlive}頭`);
+  });
+
+  if (!isPreviewCommitted && updatedCount > 0) {
+    setBatches(batches);
+    isPreviewCommitted = true;
+  }
+  setDayHistory(dayHistory);
+  renderBatchCards();
+  document.getElementById('modalPaperReport').classList.remove('open');
+
+  if (shareToLineAfter) {
+    let shareText = `📋【${currentFarm} 欄位日報表】${dateShort}（${staff}）\n`;
+    shareText += `━━━━━━━━━━━━\n`;
+    shareText += lineLines.join('\n') + '\n';
+    shareText += `━━━━━━━━━━━━\n`;
+    shareText += `今日死汰合計：${totalDeadToday} 頭｜全場存欄：${totalAliveNow} 頭`;
+    if (memoText) shareText += `\n備註：${memoText}`;
+
+    const encoded = encodeURIComponent(shareText);
+    if (navigator.clipboard) {
+      navigator.clipboard.writeText(shareText).catch(()=>{});
+    }
+    showToast('✔ 已上傳並開啟 LINE 分享！');
+    setTimeout(() => {
+      window.location.href = `https://line.me/R/msg/text/?${encoded}`;
+    }, 350);
+  } else {
+    showToast('☁️ 已確認上傳並寫入 8 天日報表！');
+  }
+}
+
 function renderEmployeeBoard() {
   const bFarm = document.getElementById('boardFarmSelect').value || currentFarm;
   const batches = getBatches().filter(b => b.farm === bFarm && b.status === 'active');
@@ -779,7 +1144,7 @@ function openMoveModal(type, batchId) {
       <div class="balance-box"><span>目前存欄：</span><span>${curAlive} 頭</span></div>
       <div class="form-group"><label>移出頭數</label><input type="number" id="mvCount" min="1" max="${curAlive}" placeholder="輸入頭數"></div>
       <div class="form-group"><label>目標欄位 / 場區</label><select id="mvTarget" onchange="document.getElementById('outFarmNoteWrap').classList.toggle('hidden', this.value!=='__OUT_FARM__')">${opts}</select></div>
-      <div class="form-group hidden" id="outFarmNoteWrap"><label>轉出目標場名（例如：後庄肉豬、瑞吉）</label><input type="text" id="mvOutFarmName" placeholder="輸入目標場區"></div>
+      <div class="form-group hidden" id="outFarmNoteWrap"><label>轉出目標場名（例如：後庄肉豬、秋霞、瑞吉）</label><input type="text" id="mvOutFarmName" placeholder="輸入目標場區"></div>
       <button type="button" class="submit-btn" style="width:100%;" data-action="confirm-move" data-mtype="move" data-id="${src.id}">確認移出</button>
     `;
   } else if (type === 'sell-pig') {
@@ -787,7 +1152,7 @@ function openMoveModal(type, batchId) {
     bodyEl.innerHTML = `
       <div class="balance-box"><span>目前存欄：</span><span>${curAlive} 頭</span></div>
       <div class="form-group"><label>出售頭數</label><input type="number" id="mvCount" min="1" max="${curAlive}" placeholder="輸入頭數"></div>
-      <div class="form-group"><label>承銷去向備註（選填，例如：桃園、青春、雲林）</label><input type="text" id="mvSellNote" placeholder="選填"></div>
+      <div class="form-group"><label>承銷去向備註（選填，例如：桃園、青春、雲林、路竹）</label><input type="text" id="mvSellNote" placeholder="選填"></div>
       <button type="button" class="submit-btn" style="width:100%;" data-action="confirm-move" data-mtype="sell" data-id="${src.id}">確認出售</button>
     `;
   }
@@ -809,14 +1174,8 @@ function openClearModal(batchId) {
       <span>剩餘頭數：${rem} 頭</span>
       <span id="clrUnassigned" style="color:#dc2626;">未分配：${rem} 頭</span>
     </div>
-    <div class="form-group">
-      <label>正常移出 / 出售頭數</label>
-      <input type="number" id="clrMainOut" min="0" value="0" oninput="updateClearBalance(${rem})">
-    </div>
-    <div class="form-group">
-      <label>移出 / 出售去向說明（例如：轉後庄肉豬、售雲林）</label>
-      <input type="text" id="clrMainNote" placeholder="選填">
-    </div>
+    <div class="form-group"><label>正常移出 / 出售頭數</label><input type="number" id="clrMainOut" min="0" value="0" oninput="updateClearBalance(${rem})"></div>
+    <div class="form-group"><label>移出 / 出售去向說明（例如：轉後庄肉豬、售雲林）</label><input type="text" id="clrMainNote" placeholder="選填"></div>
     <div class="row-flex">
       <div class="form-group" style="flex:1;"><label>留級頭數</label><input type="number" id="clrGrade" min="0" value="0" oninput="updateClearBalance(${rem})"></div>
       <div class="form-group" style="flex:1;"><label>留級目標欄</label><select id="clrGradeTarget">${gradeOpts}</select></div>
@@ -825,7 +1184,7 @@ function openClearModal(batchId) {
       <div class="form-group" style="flex:1;"><label>安樂死</label><input type="number" id="clrEuth" min="0" value="0" oninput="updateClearBalance(${rem})"></div>
       <div class="form-group" style="flex:1;"><label>遺失</label><input type="number" id="clrLost" min="0" value="0" oninput="updateClearBalance(${rem})"></div>
     </div>
-    <button type="button" id="btnConfirmClear" class="submit-btn" style="width:100%;background:#94a3b8;" disabled data-action="confirm-clear" data-id="${src.id}}">
+    <button type="button" id="btnConfirmClear" class="submit-btn" style="width:100%;background:#94a3b8;" disabled data-action="confirm-clear" data-id="${src.id}">
       請先分配完剩餘頭數
     </button>
   `;
@@ -936,30 +1295,30 @@ document.addEventListener('click', (e) => {
     if (!staff || staff === '__ADD_NEW__') { showToast('請先新增填報人'); return; }
     const farmName = document.getElementById('nbFarm').value;
     const pen = document.getElementById('nbPen').value.trim() || '全場';
+    const vVal = document.getElementById('nbVVal').value.trim();
     const underPen = document.getElementById('nbUnderPen').value.trim();
     const batchCode = document.getElementById('nbBatchCode').value.trim();
+    const avgWt = document.getElementById('nbAvgWt').value.trim();
     const head = Number(document.getElementById('nbHead').value || 0);
     const reportDate = document.getElementById('reportDate').value;
     if (!batchCode || head <= 0) { showToast('請填寫批次編號與頭數'); return; }
 
     const batches = getBatches();
-    const newId = `${farmName}_${underPen}_${batchCode}_${head}_${Date.now().toString().slice(-3)}`;
+    const newId = `${farmName}_${pen}_${underPen}_${batchCode}_${head}_${Date.now().toString().slice(-3)}`;
     batches.unshift({
-      id: newId, farm: farmName, stage: farmName.includes('肉豬') ? 'finisher' : 'nursery',
-      pen, underPen, batchCode, initHead: head, extraIn: 0, outHead: 0, sellHead: 0,
+      id: newId, farm: farmName, stage: (farmName.includes('肉豬') || farmName === '秋霞') ? 'finisher' : 'nursery',
+      pen, vVal, underPen, batchCode, avgWt, initHead: head, extraIn: 0, outHead: 0, sellHead: 0,
       dead: 0, euth: 0, lost: 0, treat: 0, isolate: 0, wkDeadBase: 0, weekly: { '1': 0 }, status: 'active'
     });
     setBatches(batches);
+    recordTodayMove(reportDate, newId, 'in', head);
     enqueueEvent({
       ts: new Date().toISOString(), date: reportDate, staff, farm: farmName,
       batchTitle: `${pen}欄${underPen?'('+underPen+')':''}-${batchCode}批`,
       type: '新入舍', deltaDead: 0, deltaTreat: 0, deltaIso: 0, moveCount: head, targetDesc: '新進場'
     });
     document.getElementById('modalNewBatch').classList.remove('open');
-    document.getElementById('nbPen').value = '';
-    document.getElementById('nbUnderPen').value = '';
-    document.getElementById('nbBatchCode').value = '';
-    document.getElementById('nbHead').value = '';
+    ['nbPen','nbVVal','nbUnderPen','nbBatchCode','nbAvgWt','nbHead'].forEach(k => document.getElementById(k).value = '');
     currentFarm = farmName;
     document.getElementById('farmSelect').value = farmName;
     renderBatchCards();
@@ -977,60 +1336,21 @@ document.addEventListener('click', (e) => {
 
   if (target.id === 'btnRetrySync') { flushSyncQueue(); return; }
 
-  if (target.id === 'btnSaveDaily') {
-    const staff = document.getElementById('staffSelect').value;
-    if (!staff || staff === '__ADD_NEW__') { showToast('請先新增填報人'); return; }
-    const reportDate = document.getElementById('reportDate').value;
-    const batches = getBatches();
-    const st = getFarmStats(currentFarm);
-    let updatedCount = 0;
+  if (target.id === 'btnPreviewReport') {
+    openPaperReportModal(true);
+    return;
+  }
+  if (target.id === 'btnViewPaperOnly') {
+    openPaperReportModal(false);
+    return;
+  }
 
-    batches.forEach(b => {
-      if (b.farm !== currentFarm || b.status !== 'active') return;
-      const d = Number(dailyDead[b.id] || 0);
-      const tr = Number(dailyTreat[b.id] || 0);
-      const iso = Number(dailyIso[b.id] || 0);
-      const isZero = !!zeroConfirmed[b.id];
-
-      if (d > 0 || tr > 0 || iso > 0 || isZero) {
-        b.dead = (Number(b.dead) || 0) + d;
-        b.treat = (Number(b.treat) || 0) + tr;
-        b.isolate = (Number(b.isolate) || 0) + iso;
-        b.wkDeadBase = (Number(b.wkDeadBase) || 0) + d;
-
-        if (!b.weekly) b.weekly = {};
-        const wkKeys = Object.keys(b.weekly).map(Number).filter(n => !isNaN(n));
-        const curWk = wkKeys.length > 0 ? Math.max(...wkKeys) : 1;
-        b.weekly[String(curWk)] = (Number(b.weekly[String(curWk)]) || 0) + d;
-
-        const denom = (Number(b.initHead) || 0) + (Number(b.extraIn) || 0);
-        const wkPct = denom > 0 ? ((b.wkDeadBase / denom) * 100) : 0;
-        const dayPct = denom > 0 ? ((d / denom) * 100) : 0;
-        const alertLevel = ((wkPct > st.r_wk && b.wkDeadBase > 0) || (dayPct > st.r_day && d > 0))
-          ? '紅燈(>3σ)'
-          : (((wkPct > st.y_wk && b.wkDeadBase > 0) || (dayPct > st.y_day && d > 0)) ? '黃燈(>1.5σ)' : '正常');
-
-        enqueueEvent({
-          ts: new Date().toISOString(), date: reportDate, staff, farm: b.farm,
-          batchTitle: formatBatchTitle(b), type: '日常紀錄',
-          deltaDead: d, deltaTreat: tr, deltaIso: iso, moveCount: 0,
-          wkTotalDead: b.wkDeadBase, wkRatePct: wkPct.toFixed(2) + '%',
-          alertLevel, remainAlive: calcCurrentAlive(b),
-          survRate: calcSurvivalRate(b).toFixed(2) + '%'
-        });
-
-        dailyDead[b.id] = 0;
-        dailyTreat[b.id] = 0;
-        dailyIso[b.id] = 0;
-        zeroConfirmed[b.id] = false;
-        updatedCount++;
-      }
-    });
-
-    if (updatedCount === 0) { showToast('請先輸入頭數或點「0死」'); return; }
-    setBatches(batches);
-    renderBatchCards();
-    showToast(`已儲存 ${currentFarm} ${updatedCount} 筆紀錄`);
+  if (target.id === 'btnConfirmUploadOnly') {
+    commitDailyData(false);
+    return;
+  }
+  if (target.id === 'btnUploadAndShareLine') {
+    commitDailyData(true);
     return;
   }
 
@@ -1068,21 +1388,25 @@ document.addEventListener('click', (e) => {
       if (tgtVal === '__OUT_FARM__') {
         const outFarm = document.getElementById('mvOutFarmName').value.trim() || '外場';
         src.outHead = (Number(src.outHead) || 0) + cnt;
+        recordTodayMove(reportDate, src.id, 'out', cnt);
         targetDesc = `轉出至 ${outFarm}`;
         if (FARM_LIST.includes(outFarm)) {
+          const newId = `${outFarm}_${src.farm}_${src.batchCode}_${cnt}_${Date.now().toString().slice(-3)}`;
           batches.unshift({
-            id: `${outFarm}_${src.farm}_${src.batchCode}_${cnt}_${Date.now().toString().slice(-3)}`,
-            farm: outFarm, stage: outFarm.includes('肉豬') ? 'finisher' : 'nursery',
-            pen: src.farm, underPen: src.underPen, batchCode: src.batchCode,
+            id: newId, farm: outFarm, stage: (outFarm.includes('肉豬') || outFarm === '秋霞') ? 'finisher' : 'nursery',
+            pen: src.farm, vVal: '', underPen: src.underPen, batchCode: src.batchCode, avgWt: '',
             initHead: cnt, extraIn: 0, outHead: 0, sellHead: 0, dead: 0, euth: 0, lost: 0,
             treat: 0, isolate: 0, wkDeadBase: 0, weekly: { '1': 0 }, status: 'active'
           });
+          recordTodayMove(reportDate, newId, 'in', cnt);
         }
       } else {
         const tgt = batches.find(x => x.id === tgtVal);
         if (!tgt) return;
         src.outHead = (Number(src.outHead) || 0) + cnt;
         tgt.extraIn = (Number(tgt.extraIn) || 0) + cnt;
+        recordTodayMove(reportDate, src.id, 'out', cnt);
+        recordTodayMove(reportDate, tgt.id, 'in', cnt);
         targetDesc = `移入 [${tgt.farm}] ${formatBatchTitle(tgt)}`;
       }
       enqueueEvent({
@@ -1095,6 +1419,7 @@ document.addEventListener('click', (e) => {
     } else if (mtype === 'sell') {
       const note = document.getElementById('mvSellNote')?.value.trim() || '出售';
       src.sellHead = (Number(src.sellHead) || 0) + cnt;
+      recordTodayMove(reportDate, src.id, 'sell', cnt);
       enqueueEvent({
         ts: new Date().toISOString(), date: reportDate, staff, farm: src.farm,
         batchTitle: formatBatchTitle(src), type: '出售',
@@ -1126,14 +1451,17 @@ document.addEventListener('click', (e) => {
     let descList = [];
     if (m > 0) {
       src.sellHead = (Number(src.sellHead) || 0) + m;
+      recordTodayMove(reportDate, src.id, 'sell', m);
       descList.push(`${mNote}:${m}`);
     }
     if (g > 0) {
       src.outHead = (Number(src.outHead) || 0) + g;
+      recordTodayMove(reportDate, src.id, 'out', g);
       const gId = document.getElementById('clrGradeTarget')?.value;
       const gTgt = batches.find(x => x.id === gId);
       if (gTgt) {
         gTgt.extraIn = (Number(gTgt.extraIn) || 0) + g;
+        recordTodayMove(reportDate, gTgt.id, 'in', g);
         descList.push(`留級至[${gTgt.farm}]${gTgt.batchCode}批:${g}`);
       }
     }
